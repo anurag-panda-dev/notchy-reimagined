@@ -1,0 +1,178 @@
+<Window x:Class="NotchyReimagined.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Notchy Reimagined — Settings"
+        Width="720" Height="560"
+        MinWidth="560" MinHeight="420"
+        WindowStartupLocation="CenterScreen"
+        Background="#202024"
+        FontFamily="Segoe UI Variable Text, Segoe UI">
+
+    <Window.Resources>
+        <Style TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#F5F5F7" />
+        </Style>
+        <Style x:Key="SectionTitle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Margin" Value="0,14,0,6" />
+        </Style>
+        <Style x:Key="Hint" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Foreground" Value="#9A9AA3" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+        <Style TargetType="CheckBox">
+            <Setter Property="Foreground" Value="#F5F5F7" />
+            <Setter Property="Margin" Value="0,3" />
+        </Style>
+        <Style TargetType="Slider">
+            <Setter Property="Margin" Value="0,2,0,8" />
+        </Style>
+        <Style TargetType="ComboBox">
+            <Setter Property="Margin" Value="0,2,0,8" />
+            <Setter Property="MinWidth" Value="180" />
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Settings" FontSize="22" FontWeight="SemiBold" />
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Margin="0,10,0,0">
+            <StackPanel Margin="0,0,12,0">
+
+                <TextBlock Style="{StaticResource SectionTitle}" Text="Island appearance" />
+                <TextBlock Text="Width (px)" />
+                <Slider x:Name="WidthSlider" Minimum="200" Maximum="700" TickFrequency="10" />
+                <TextBlock Text="Height (px)" />
+                <Slider x:Name="HeightSlider" Minimum="32" Maximum="90" TickFrequency="2" />
+                <TextBlock Text="Corner radius (px)" />
+                <Slider x:Name="RadiusSlider" Minimum="8" Maximum="40" TickFrequency="1" />
+                <TextBlock Text="Background opacity" />
+                <Slider x:Name="OpacitySlider" Minimum="0.4" Maximum="1" TickFrequency="0.05" />
+                <TextBlock Text="Distance from top (px)" />
+                <Slider x:Name="OffsetSlider" Minimum="0" Maximum="60" TickFrequency="2" />
+                <TextBlock Text="Animation duration (ms)" />
+                <Slider x:Name="AnimationSlider" Minimum="150" Maximum="900" TickFrequency="25" />
+                <TextBlock Text="Animation style" />
+                <ComboBox x:Name="AnimationStyleCombo">
+                    <ComboBoxItem Content="Spring (iOS-like)" Tag="spring" />
+                    <ComboBoxItem Content="Smooth (ease in-out)" Tag="smooth" />
+                </ComboBox>
+                <TextBlock Text="Position" />
+                <ComboBox x:Name="PositionCombo">
+                    <ComboBoxItem Content="Centre" Tag="center" />
+                    <ComboBoxItem Content="Left" Tag="left" />
+                    <ComboBoxItem Content="Right" Tag="right" />
+                </ComboBox>
+                <CheckBox x:Name="PrimaryOnlyCheck" Content="Stick to the primary monitor" />
+                <CheckBox x:Name="HideFullscreenCheck" Content="Hide while a fullscreen app is active" />
+
+                <TextBlock Style="{StaticResource SectionTitle}" Text="Behaviour" />
+                <TextBlock Text="Auto-collapse after (seconds, 0 = never)" />
+                <Slider x:Name="AutoHideSlider" Minimum="0" Maximum="60" TickFrequency="1" />
+                <TextBlock Text="Notification preview (seconds)" />
+                <Slider x:Name="PreviewSlider" Minimum="0" Maximum="60" TickFrequency="1" />
+                <CheckBox x:Name="StartWithWindowsCheck" Content="Start with Windows" />
+                <CheckBox x:Name="MinimizeToTrayCheck" Content="Keep running in the tray" />
+
+                <TextBlock Style="{StaticResource SectionTitle}" Text="Features" />
+                <CheckBox x:Name="ShowMediaCheck" Content="Media controls (GSMTC)" />
+                <CheckBox x:Name="ShowBatteryCheck" Content="Battery in the compact face" />
+                <CheckBox x:Name="ShowClockCheck" Content="Clock in the compact face" />
+                <CheckBox x:Name="ShowClipboardCheck" Content="Peek copied text" />
+                <CheckBox x:Name="PlaySoundCheck" Content="Play a sound on new notifications" />
+
+                <TextBlock Style="{StaticResource SectionTitle}" Text="Weather" />
+                <CheckBox x:Name="ShowWeatherCheck" Content="Show weather on the island" />
+                <CheckBox x:Name="WeatherAutoCheck" Content="Use my current location (Windows location service)" />
+                <TextBlock Text="City (when not using automatic location)" />
+                <TextBox x:Name="WeatherCityBox" Margin="0,2,0,4" Background="#2A2A2E" Foreground="#F5F5F7"
+                         BorderBrush="#3A3A40" Padding="6" />
+                <Grid Margin="0,0,0,2">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="12" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="Latitude" />
+                        <TextBox x:Name="WeatherLatBox" Margin="0,2,0,0" Background="#2A2A2E" Foreground="#F5F5F7"
+                                 BorderBrush="#3A3A40" Padding="6" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="Longitude" />
+                        <TextBox x:Name="WeatherLonBox" Margin="0,2,0,0" Background="#2A2A2E" Foreground="#F5F5F7"
+                                 BorderBrush="#3A3A40" Padding="6" />
+                    </StackPanel>
+                </Grid>
+                <TextBlock Style="{StaticResource Hint}"
+                           Text="Forecasts come from Open-Meteo (no account needed). With automatic location off, enter your city's coordinates — the city name is only a label." />
+
+                <TextBlock Style="{StaticResource SectionTitle}" Text="Focus timer" />
+                <TextBlock Text="Focus session (minutes)" />
+                <Slider x:Name="FocusMinutesSlider" Minimum="1" Maximum="180" TickFrequency="1" />
+                <TextBlock Text="Break (minutes)" />
+                <Slider x:Name="BreakMinutesSlider" Minimum="1" Maximum="60" TickFrequency="1" />
+                <CheckBox x:Name="FocusQuietCheck" Content="Silence Windows banners while focusing (Do Not Disturb)" />
+
+                <TextBlock Style="{StaticResource SectionTitle}" Text="Clipboard history" />
+                <CheckBox x:Name="ClipboardHistoryCheck" Content="Keep a history of copied text" />
+                <TextBlock Text="Items kept" />
+                <Slider x:Name="ClipboardMaxSlider" Minimum="0" Maximum="200" TickFrequency="5" />
+                <TextBlock Style="{StaticResource Hint}"
+                           Text="Copied text is stored locally in %AppData%\\NotchyReimagined\\clipboard.json. Click an item on the island to copy it again." />
+
+                <TextBlock Style="{StaticResource SectionTitle}" Text="Alerts" />
+                <CheckBox x:Name="BatteryAlertsCheck" Content="Battery alerts (low / charging / full)" />
+                <TextBlock Text="Low battery threshold (%)" />
+                <Slider x:Name="BatteryLowSlider" Minimum="5" Maximum="50" TickFrequency="1" />
+                <CheckBox x:Name="VolumePeekCheck" Content="Peek a volume card when the volume changes" />
+                <CheckBox x:Name="NotifyQuietCheck" Content="Do Not Disturb — notifications to history only, Windows banners silenced" />
+
+                <TextBlock Style="{StaticResource SectionTitle}" Text="Notifications" />
+                <TextBlock Text="How to handle incoming notifications" />
+                <ComboBox x:Name="SuppressionCombo">
+                    <ComboBoxItem Content="Delayed takeover (native banner first, then remove)" Tag="delayed" />
+                    <ComboBoxItem Content="Immediate takeover (remove from centre at once)" Tag="remove" />
+                    <ComboBoxItem Content="Keep in Windows centre (mirror only)" Tag="keep" />
+                </ComboBox>
+                <CheckBox x:Name="ClearCentreCheck" Content="Import existing centre notifications into history on start" />
+                <TextBlock Text="Poll interval (ms) — lower = snappier, more CPU" />
+                <Slider x:Name="PollSlider" Minimum="500" Maximum="5000" TickFrequency="250" />
+                <TextBlock Text="Ignored apps (one per line; substring match)" />
+                <TextBox x:Name="IgnoredAppsBox" AcceptsReturn="True" Height="70" Margin="0,2,0,8"
+                         Background="#2A2A2E" Foreground="#F5F5F7" BorderBrush="#3A3A40" Padding="6" />
+                <TextBlock Style="{StaticResource Hint}"
+                           Text="Notification access is requested from Windows the first time the app runs. If it is denied, the island still shows media and system info." />
+
+                <TextBlock Style="{StaticResource SectionTitle}" Text="History" />
+                <ListBox x:Name="HistoryList" Height="160" Background="#2A2A2E" BorderBrush="#3A3A40"
+                         Foreground="#F5F5F7" Margin="0,2,0,8">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Margin="4,2">
+                                <TextBlock FontWeight="SemiBold" Text="{Binding Title}" TextTrimming="CharacterEllipsis" />
+                                <TextBlock FontSize="12" Foreground="#9A9AA3" TextTrimming="CharacterEllipsis"
+                                           Text="{Binding Body}" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+                <Button x:Name="ClearHistoryButton" Content="Clear history" Width="140" HorizontalAlignment="Left" />
+
+            </StackPanel>
+        </ScrollViewer>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+            <Button x:Name="CancelButton" Content="Cancel" Width="100" Margin="0,0,8,0" />
+            <Button x:Name="SaveButton" Content="Save" Width="100" IsDefault="True" />
+        </StackPanel>
+    </Grid>
+</Window>

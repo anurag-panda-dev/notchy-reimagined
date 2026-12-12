@@ -1,0 +1,21 @@
+# Build output
+[Bb]in/
+[Oo]bj/
+artifacts/
+
+# Visual Studio / IDE
+.vs/
+*.user
+*.suo
+.idea/
+
+# NuGet / packaging
+packages/
+*.nupkg
+
+# Logs and local diagnostics
+*.log
+
+# Local research downloads and extracted reference projects — never commit these
+research/
+uploads/
