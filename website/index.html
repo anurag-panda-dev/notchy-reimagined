@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Notchy — meet Pip, the island pet</title>
-<meta name="description" content="Pip is the mascot of Notchy Reimagined, the Windows Dynamic Island. Its face is the app icon — explore expressions, poses and downloads.">
+<title>Notchy — meet PiPPy, the island pet</title>
+<meta name="description" content="PiPPy is the mascot of Notchy Reimagined, the Windows Dynamic Island. Its face is the app icon — explore expressions, poses and downloads.">
 <link rel="icon" href="assets/app.ico" type="image/x-icon">
 <style>
   :root{
@@ -163,17 +163,18 @@
 </nav>
 
 <header class="hero wrap" id="top">
-  <span class="eyebrow">Meet Pip · the island pet</span>
+  <span class="eyebrow">Meet PiPPy · the island pet</span>
   <h1>The island grew<br>a <span class="grad">little face</span>.</h1>
-  <p class="lede">Pip is the mascot of Notchy Reimagined. Its face <em>is</em> the app icon — the black pill, the white capsule and the blue bar — wrapped in a soft body with feet, arms and a sprout. Use Pip everywhere: website, ads, social posts and release notes.</p>
+  <p class="lede">PiPPy is the mascot of Notchy Reimagined — the island itself, with a face. The black pill, white capsule and blue bar <em>are</em> the app icon, so PiPPy is instantly recognisable everywhere: website, ads, social posts and release notes.</p>
 
   <div class="hero-stage">
-    <video class="ad-video" autoplay muted loop playsinline poster="assets/pip-512.png" aria-label="Notchy Reimagined ad — Pip and the island in action" style="width:100%;height:auto;display:block;border-radius:24px;box-shadow:0 30px 60px rgba(0,0,0,.55)">
+    <img class="floaty" src="assets/pippy/icon-tile.png" alt="PiPPy — the Notchy Reimagined app icon artwork" style="width:min(440px,80%);height:auto;display:block;margin:0 auto;filter:drop-shadow(0 30px 60px rgba(0,0,0,.55))">
+    <video class="ad-video" autoplay muted loop playsinline poster="assets/pippy/icon-tile.png" aria-label="Notchy Reimagined ad — PiPPy and the island in action" style="width:100%;height:auto;display:block;border-radius:24px;box-shadow:0 30px 60px rgba(0,0,0,.55);margin-top:26px">
       <source src="assets/notchy-ad.mp4" type="video/mp4">
     </video>
     <p style="text-align:center;margin-top:14px"><a href="assets/notchy-intro.mp4" download style="color:#0A84FF;font-weight:600">Watch the 26s product intro (1080p, with sound) ↓</a></p>
-    <!-- HERO MASCOT : edit the group below to restyle Pip -->
-    <svg class="floaty" viewBox="0 0 640 560" role="img" aria-label="Pip, the Notchy mascot, waving">
+    <!-- HERO MASCOT (legacy SVG body, kept for the expression picker below) -->
+    <svg class="floaty" viewBox="0 0 640 560" role="img" aria-label="PiPPy, the Notchy mascot, waving">
       <defs>
         <linearGradient id="bodyG" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stop-color="#2B2B33"/><stop offset="1" stop-color="#141419"/>
@@ -214,19 +215,19 @@
   </div>
 
   <div class="hero-cta">
-    <a class="btn" href="#downloads">⬇ Download Pip</a>
-    <a class="btn ghost" href="#demo">See Pip in action</a>
+    <a class="btn" href="#downloads">⬇ Download PiPPy</a>
+    <a class="btn ghost" href="#demo">See PiPPy in action</a>
   </div>
 </header>
 
 <section class="wrap" id="expressions">
   <div class="sec-head">
     <h2>One face, every mood</h2>
-    <p>Pip's face is the island itself, so it can stretch, squash and grin. Pick an expression — the big Pip updates live.</p>
+    <p>PiPPy's face is the island itself, so it can stretch, squash and grin. Pick an expression — the big PiPPy updates live.</p>
   </div>
   <div class="picker">
     <div class="picker-stage">
-      <svg id="pickerSvg" viewBox="0 0 640 560" role="img" aria-label="Pip expression preview">
+      <svg id="pickerSvg" viewBox="0 0 640 560" role="img" aria-label="PiPPy expression preview">
         <defs>
           <linearGradient id="bodyG2" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stop-color="#2B2B33"/><stop offset="1" stop-color="#141419"/>
@@ -260,7 +261,7 @@
     </div>
     <div>
       <div class="expr-name" id="exprName">Happy</div>
-      <p class="expr-desc" id="exprDesc">The default Pip. Calm, friendly, ready to watch your notifications.</p>
+      <p class="expr-desc" id="exprDesc">The default PiPPy. Calm, friendly, ready to watch your notifications.</p>
       <div class="chips" id="exprChips"></div>
       <p class="expr-use"><b>Best for:</b> <span id="exprUse">Hero sections, app store screenshots, onboarding.</span></p>
     </div>
@@ -270,15 +271,15 @@
 <section class="wrap" id="poses">
   <div class="sec-head">
     <h2>Poses for every campaign</h2>
-    <p>Same Pip, different jobs — waving hello, celebrating a release, focusing hard, or crashing after a long day.</p>
+    <p>Same PiPPy, different jobs — waving hello, celebrating a release, focusing hard, or crashing after a long day.</p>
   </div>
   <div class="grid" id="poseGrid"><!-- pose cards injected by script --></div>
 </section>
 
 <section class="wrap" id="demo">
   <div class="sec-head">
-    <h2>Pip, living in the island</h2>
-    <p>This is the actual product idea: Pip sits in the compact island and reacts. Click the island to expand it.</p>
+    <h2>PiPPy, living in the island</h2>
+    <p>This is the actual product idea: PiPPy sits in the compact island and reacts. Click the island to expand it.</p>
   </div>
   <div class="demo">
     <div class="wallpaper"></div>
@@ -305,23 +306,25 @@
         <button class="btn" data-mood="sleepy" type="button">😴 Sleepy</button>
         <button class="btn" data-mood="party" type="button">🎉 Party</button>
       </div>
-      <p style="color:var(--txt3);font-size:13px;margin-top:14px">Tip: press the mood buttons — Pip's face in the island changes with it.</p>
+      <p style="color:var(--txt3);font-size:13px;margin-top:14px">Tip: press the mood buttons — PiPPy's face in the island changes with it.</p>
     </div>
   </div>
 </section>
 
 <section class="wrap" id="downloads">
   <div class="sec-head">
-    <h2>Take Pip with you</h2>
+    <h2>Take PiPPy with you</h2>
     <p>Production-ready assets generated from the same vector artwork. Transparent PNGs for ads and socials, a crisp SVG for the web.</p>
   </div>
   <div class="dl-grid">
     <div class="dl">
-      <h3>🖼️ PNG pack</h3>
-      <p>Transparent renders at 512px and 1024px — hero shots, ad creatives, social posts, stickers.</p>
+      <h3>🖼️ PiPPy artwork pack</h3>
+      <p>Transparent cutouts from the supplied artwork — the icon tile, horizontal lockups and wordmarks, ready for ads and socials.</p>
       <div class="row">
-        <a class="btn" href="assets/pip-512.png" download>pip-512.png</a>
-        <a class="btn ghost" href="assets/pip-1024.png" download>pip-1024.png</a>
+        <a class="btn" href="assets/pippy/icon-tile.png" download>icon-tile.png</a>
+        <a class="btn ghost" href="assets/pippy/lockup-dark.png" download>lockup-dark.png</a>
+        <a class="btn ghost" href="assets/pippy/lockup-mixed.png" download>lockup-mixed.png</a>
+        <a class="btn ghost" href="assets/pippy/wordmark-180331.png" download>wordmark.png</a>
       </div>
       <div class="swatch">
         <span>Brand:</span>
@@ -333,24 +336,24 @@
     </div>
     <div class="dl">
       <h3>✒️ Vector + icon</h3>
-      <p>The editable SVG source (recolor, resize, animate) and the original app icon Pip's face is built from.</p>
+      <p>The editable SVG source (recolor, resize, animate) and the original app icon PiPPy is built from.</p>
       <div class="row">
         <a class="btn" href="assets/pip.svg" download>pip.svg</a>
         <a class="btn ghost" href="assets/app.ico" download>app.ico</a>
       </div>
-      <div class="swatch"><span>Tip: open <code style="background:rgba(255,255,255,.08);padding:2px 7px;border-radius:6px">pip.svg</code> in Figma/Illustrator — every part is a named layer.</span></div>
+      <div class="swatch"><span>Tip: open <code style="background:rgba(255,255,255,.08);padding:2px 7px;border-radius:6px">pip.svg</code> in Figma/Illustrator — every part is a named layer. The PNG pack above is cut from the supplied PiPPy artwork.</span></div>
     </div>
   </div>
 </section>
 
 <section class="wrap" id="story">
   <div class="sec-head">
-    <h2>Why Pip looks like that</h2>
+    <h2>Why PiPPy looks like that</h2>
   </div>
   <div class="story">
     <div class="card">
       <h3>🏝️ The face is the product</h3>
-      <p>Notchy's island is a black pill with a white capsule and a blue accent bar. Pip wears that exact artwork as its face, so the mascot and the app icon are instantly recognisable as the same thing — no separate logo needed.</p>
+      <p>Notchy's island is a black pill with a white capsule and a blue accent bar. PiPPy wears that exact artwork as its face, so the mascot and the app icon are instantly recognisable as the same thing — no separate logo needed.</p>
     </div>
     <div class="card">
       <h3>🌱 Soft body, sharp brand</h3>
@@ -362,7 +365,7 @@
 <footer>
   <div class="wrap foot-in">
     <img src="assets/app.ico" alt="">
-    <span>© 2026 Notchy Reimagined · Pip the island pet</span>
+    <span>© 2026 Notchy Reimagined · PiPPy the island pet</span>
     <span class="right">
       <a href="https://github.com/anurag-panda-dev/notchy-reimagined" target="_blank" rel="noopener">GitHub</a>
       <a href="#top">Back to top ↑</a>
@@ -371,7 +374,7 @@
 </footer>
 
 <script>
-/* ============ Pip face expressions (the island-as-face) ============ */
+/* ============ PiPPy face expressions (the island-as-face) ============ */
 function faceSVG(mood){
   const base = {pill:[178,212,284,150,58], cap:[218,262,150,50,25], bar:[392,238,42,98,21]};
   const F = {
@@ -429,7 +432,7 @@ function faceSVG(mood){
 }
 
 const EXPRESSIONS = {
-  happy:{name:"Happy", desc:"The default Pip. Calm, friendly, ready to watch your notifications.", use:"Hero sections, app store screenshots, onboarding."},
+  happy:{name:"Happy", desc:"The default PiPPy. Calm, friendly, ready to watch your notifications.", use:"Hero sections, app store screenshots, onboarding."},
   alert:{name:"Alert!", desc:"Wide-eyed and leaning in — a notification just landed.", use:"Notification feature ads, release announcements."},
   focus:{name:"In the zone", desc:"Squinting at the task. Pairs with the focus timer and quiet mode.", use:"Focus timer feature, productivity posts."},
   sleepy:{name:"Sleepy", desc:"Half-asleep after a long day of islands. Maximum coziness.", use:"Night mode, battery saving, downtime posts."},
@@ -457,7 +460,7 @@ Object.keys(EXPRESSIONS).forEach((mood,i)=>{
   chipsHost.appendChild(b);
 });
 
-/* ============ pose SVGs (full Pip, small) ============ */
+/* ============ pose SVGs (full PiPPy, small) ============ */
 function pipSVG(face, opts={}){
   const armR = opts.wave
     ? `<path d="M512 300 q66-70 52-138 q-4-22-26-18 q-20 4-22 28 q-4 52-38 92 Z" fill="url(#pBody)" stroke="rgba(255,255,255,.16)"/>`
@@ -467,7 +470,7 @@ function pipSVG(face, opts={}){
     : `<path d="M118 330 q-52 60 -34 118 q6 20 26 14 q16-5 14-28 q-2-44 16-78 Z" fill="url(#pBody)" stroke="rgba(255,255,255,.16)"/>`;
   const extra = opts.extra || '';
   const tilt = opts.tilt ? ` transform="rotate(${opts.tilt} 320 300)"` : '';
-  return `<svg viewBox="0 0 640 560" role="img" aria-label="Pip pose">
+  return `<svg viewBox="0 0 640 560" role="img" aria-label="PiPPy pose">
     <defs>
       <linearGradient id="pBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B2B33"/><stop offset="1" stop-color="#141419"/></linearGradient>
       <linearGradient id="pBelly" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".16"/><stop offset="1" stop-color="#FFFFFF" stop-opacity=".04"/></linearGradient>
@@ -492,12 +495,12 @@ function pipSVG(face, opts={}){
 }
 
 const POSES = [
-  {title:"Hello!", mood:"happy", opts:{wave:true}, tag:"Hero / landing", desc:"Waving Pip for the homepage and onboarding."},
+  {title:"Hello!", mood:"happy", opts:{wave:true}, tag:"Hero / landing", desc:"Waving PiPPy for the homepage and onboarding."},
   {title:"We shipped it!", mood:"party", opts:{cheer:true}, tag:"Launch day", desc:"Both arms up for release notes and changelogs."},
   {title:"Deep focus", mood:"focus", opts:{}, tag:"Feature ad", desc:"Headphones on, distractions off. Focus timer energy.", extra:`<g><rect x="150" y="196" width="340" height="64" rx="32" fill="#0A84FF"/><rect x="150" y="196" width="340" height="64" rx="32" fill="none" stroke="#0A84FF" stroke-width="6"/><rect x="136" y="232" width="34" height="86" rx="17" fill="#0A84FF"/><rect x="470" y="232" width="34" height="86" rx="17" fill="#0A84FF"/></g>`},
   {title:"New notification!", mood:"alert", opts:{tilt:-4}, tag:"Social post", desc:"Leaning in, eyes wide — something just arrived."},
   {title:"Now playing", mood:"music", opts:{}, tag:"Media feature", desc:"Vibing to the synced lyrics on the media card.", extra:`<text x="478" y="180" font-size="44" fill="#0A84FF">♪</text><text x="516" y="140" font-size="32" fill="#FF7AB8">♫</text>`},
-  {title:"Five more minutes", mood:"sleepy", opts:{tilt:5}, tag:"Night / battery", desc:"Pip after a long day of islands. Zzz."}
+  {title:"Five more minutes", mood:"sleepy", opts:{tilt:5}, tag:"Night / battery", desc:"PiPPy after a long day of islands. Zzz."}
 ];
 const poseGrid=document.getElementById('poseGrid');
 POSES.forEach(p=>{
@@ -513,7 +516,7 @@ const demoIsland=document.getElementById('demoIsland');
 const demoTitle=document.getElementById('demoTitle');
 const demoSub=document.getElementById('demoSub');
 function miniFace(mood){
-  return `<svg viewBox="130 170 380 240" role="img" aria-label="Pip face">${faceSVG(mood)}</svg>`;
+  return `<svg viewBox="130 170 380 240" role="img" aria-label="PiPPy face">${faceSVG(mood)}</svg>`;
 }
 demoFace.innerHTML = miniFace('happy');
 demoIsland.addEventListener('click',()=>demoIsland.classList.toggle('open'));
@@ -527,7 +530,7 @@ document.querySelectorAll('.demo-btns .btn').forEach(btn=>{
       happy:["🔔 Spotify · 2 new notifications","Tap to expand the island"],
       alert:["🔔 New notification!","Someone is trying to reach you"],
       focus:["🎧 Focus · 18:42 remaining","Quiet mode is on"],
-      sleepy:["😴 Pip is winding down","Battery saver vibes"],
+      sleepy:["😴 PiPPy is winding down","Battery saver vibes"],
       party:["🎉 v1.1.0 just shipped!","Tap to see what's new"]
     };
     demoTitle.textContent=lines[mood][0];
