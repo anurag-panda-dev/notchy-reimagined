@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notchy — meet Pip, the island pet</title>
+<meta name="description" content="Pip is the mascot of Notchy Reimagined, the Windows Dynamic Island. Its face is the app icon — explore expressions, poses and downloads.">
+<link rel="icon" href="assets/app.ico" type="image/x-icon">
+<style>
+  :root{
+    --bg:#0B0B0E; --bg2:#121218; --card:#1A1A20; --card2:#22222B;
+    --line:rgba(255,255,255,.09); --txt:#F5F5F7; --txt2:#9A9AA3; --txt3:#6E6E78;
+    --accent:#0A84FF; --accent2:#64B5FF; --pink:#FF7AB8; --mint:#3ED598; --sun:#FFC94D;
+    --radius:22px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,"Segoe UI",system-ui,Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:
+      radial-gradient(900px 520px at 85% -10%, rgba(10,132,255,.18), transparent 60%),
+      radial-gradient(700px 480px at -10% 25%, rgba(255,122,184,.10), transparent 55%),
+      linear-gradient(180deg,var(--bg2),var(--bg) 340px);
+    color:var(--txt); line-height:1.55; overflow-x:hidden;
+  }
+  a{color:var(--accent2);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+
+  /* ---------- nav ---------- */
+  nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(11,11,14,.72);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;gap:14px;height:62px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;color:var(--txt)}
+  .brand:hover{text-decoration:none}
+  .brand img{width:30px;height:30px}
+  .brand small{font-weight:500;color:var(--txt3);font-size:12px}
+  .nav-links{margin-left:auto;display:flex;gap:22px;font-size:14px}
+  .nav-links a{color:var(--txt2)}
+  .nav-links a:hover{color:var(--txt);text-decoration:none}
+  .btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;font-weight:600;
+       padding:10px 18px;border-radius:999px;font-size:14px;border:none;cursor:pointer;transition:transform .15s,background .15s}
+  .btn:hover{background:#2B93FF;text-decoration:none;transform:translateY(-1px)}
+  .btn.ghost{background:rgba(255,255,255,.08);color:var(--txt)}
+  .btn.ghost:hover{background:rgba(255,255,255,.14)}
+
+  /* ---------- hero ---------- */
+  .hero{padding:64px 0 30px;text-align:center;position:relative}
+  .eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+           color:var(--accent2);background:rgba(10,132,255,.12);border:1px solid rgba(10,132,255,.35);
+           padding:6px 14px;border-radius:999px;margin-bottom:20px}
+  h1{font-size:clamp(38px,6vw,64px);line-height:1.06;letter-spacing:-.02em;font-weight:800}
+  h1 .grad{background:linear-gradient(92deg,var(--accent2),var(--pink) 55%,var(--sun));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lede{max-width:640px;margin:18px auto 0;color:var(--txt2);font-size:18px}
+  .hero-stage{margin:34px auto 0;max-width:560px;position:relative}
+  .hero-stage svg{width:100%;height:auto;display:block;filter:drop-shadow(0 30px 60px rgba(0,0,0,.55))}
+  .floaty{animation:bob 4.2s ease-in-out infinite;transform-origin:50% 60%}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  .hero-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+  .dots{position:absolute;inset:auto;pointer-events:none;opacity:.5}
+
+  /* ---------- sections ---------- */
+  section{padding:56px 0 8px}
+  .sec-head{text-align:center;max-width:640px;margin:0 auto 34px}
+  .sec-head h2{font-size:clamp(26px,4vw,38px);letter-spacing:-.015em;font-weight:800}
+  .sec-head p{color:var(--txt2);margin-top:10px;font-size:16px}
+
+  /* expression picker */
+  .picker{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);
+          border-radius:var(--radius);padding:26px;display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:center}
+  .picker-stage{background:radial-gradient(420px 300px at 50% 38%,rgba(10,132,255,.14),transparent 70%),#101016;
+                border:1px solid var(--line);border-radius:18px;padding:22px}
+  .picker-stage svg{width:100%;height:auto;display:block}
+  .chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:6px}
+  .chip{appearance:none;border:1px solid var(--line);background:var(--card2);color:var(--txt2);
+        padding:9px 15px;border-radius:999px;font-size:14px;font-weight:600;cursor:pointer;transition:all .15s}
+  .chip:hover{color:var(--txt);border-color:rgba(255,255,255,.25)}
+  .chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .expr-name{font-size:22px;font-weight:800;margin-bottom:6px}
+  .expr-desc{color:var(--txt2);font-size:15px;min-height:66px}
+  .expr-use{margin-top:14px;font-size:13px;color:var(--txt3)}
+  .expr-use b{color:var(--txt2)}
+
+  /* pose gallery */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .pose{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:var(--radius);
+        padding:22px 18px 18px;text-align:center;transition:transform .2s,border-color .2s}
+  .pose:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.22)}
+  .pose svg{width:100%;max-width:250px;height:auto;margin:0 auto;display:block}
+  .pose h3{font-size:16px;margin-top:10px}
+  .pose p{color:var(--txt2);font-size:13.5px;margin-top:4px}
+  .tag{display:inline-block;margin-top:10px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+       padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.07);color:var(--txt2)}
+
+  /* downloads */
+  .dl-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .dl{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .dl h3{font-size:18px;margin-bottom:4px}
+  .dl p{color:var(--txt2);font-size:14px;margin-bottom:16px}
+  .dl .row{display:flex;flex-wrap:wrap;gap:10px}
+  .swatch{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--txt2);margin-top:14px;flex-wrap:wrap}
+  .sw{width:22px;height:22px;border-radius:7px;border:1px solid rgba(255,255,255,.2);display:inline-block}
+
+  /* demo island */
+  .demo{background:#0D0D12;border:1px solid var(--line);border-radius:var(--radius);padding:34px 22px 26px;text-align:center;overflow:hidden;position:relative}
+  .demo .wallpaper{position:absolute;inset:0;background:
+      radial-gradient(500px 300px at 20% 0%,rgba(10,132,255,.25),transparent 60%),
+      radial-gradient(500px 320px at 85% 100%,rgba(255,122,184,.18),transparent 60%),
+      linear-gradient(160deg,#141824,#0B0B10);opacity:.9}
+  .demo-in{position:relative}
+  .island{width:min(430px,92%);margin:0 auto;background:rgba(10,10,12,.92);border:1px solid rgba(255,255,255,.14);
+          border-radius:999px;padding:10px 20px;display:flex;align-items:center;gap:12px;cursor:pointer;
+          transition:all .45s cubic-bezier(.34,1.4,.4,1);box-shadow:0 18px 40px rgba(0,0,0,.5);text-align:left}
+  .island.open{border-radius:26px;flex-direction:column;align-items:stretch;padding:16px 18px}
+  .island .mini-face{width:52px;height:52px;flex:none}
+  .island .mini-face svg{width:100%;height:100%}
+  .island .t1{font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .island .t2{color:var(--txt2);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .island .body{display:none;width:100%}
+  .island.open .body{display:block}
+  .island .body .row{display:flex;align-items:center;gap:10px;padding:8px 2px;border-top:1px solid rgba(255,255,255,.08);font-size:13px}
+  .island .body .row:first-child{border-top:none}
+  .demo-btns{display:flex;gap:10px;justify-content:center;margin-top:20px;flex-wrap:wrap;position:relative}
+  .demo-btns .btn{background:rgba(255,255,255,.1)}
+  .demo-btns .btn:hover{background:rgba(255,255,255,.18)}
+  .demo-btns .btn.on{background:var(--accent)}
+
+  /* brand story */
+  .story{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .story .card{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  .story h3{font-size:18px;margin-bottom:8px}
+  .story p{color:var(--txt2);font-size:15px}
+  .story code{background:rgba(255,255,255,.08);padding:2px 7px;border-radius:6px;font-size:13px;color:var(--txt)}
+
+  footer{border-top:1px solid var(--line);margin-top:70px;padding:26px 0 40px;color:var(--txt3);font-size:13px}
+  .foot-in{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .foot-in img{width:22px;height:22px}
+  .foot-in .right{margin-left:auto;display:flex;gap:18px}
+  .foot-in a{color:var(--txt2)}
+
+  @media (max-width:860px){
+    .picker,.story{grid-template-columns:1fr}
+    .grid{grid-template-columns:1fr 1fr}
+    .dl-grid{grid-template-columns:1fr}
+    .nav-links{display:none}
+  }
+  @media (max-width:540px){ .grid{grid-template-columns:1fr} }
+  @media (prefers-reduced-motion:reduce){ .floaty{animation:none} html{scroll-behavior:auto} }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-in">
+    <a class="brand" href="#top"><img src="assets/app.ico" alt="Notchy app icon"> Notchy <small>Reimagined</small></a>
+    <div class="nav-links">
+      <a href="#expressions">Expressions</a>
+      <a href="#poses">Poses</a>
+      <a href="#demo">Live demo</a>
+      <a href="#downloads">Downloads</a>
+    </div>
+    <a class="btn" href="https://github.com/anurag-panda-dev/notchy-reimagined" target="_blank" rel="noopener">Get the app</a>
+  </div>
+</nav>
+
+<header class="hero wrap" id="top">
+  <span class="eyebrow">Meet Pip · the island pet</span>
+  <h1>The island grew<br>a <span class="grad">little face</span>.</h1>
+  <p class="lede">Pip is the mascot of Notchy Reimagined. Its face <em>is</em> the app icon — the black pill, the white capsule and the blue bar — wrapped in a soft body with feet, arms and a sprout. Use Pip everywhere: website, ads, social posts and release notes.</p>
+
+  <div class="hero-stage">
+    <!-- HERO MASCOT : edit the group below to restyle Pip -->
+    <svg class="floaty" viewBox="0 0 640 560" role="img" aria-label="Pip, the Notchy mascot, waving">
+      <defs>
+        <linearGradient id="bodyG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#2B2B33"/><stop offset="1" stop-color="#141419"/>
+        </linearGradient>
+        <linearGradient id="bellyG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#FFFFFF" stop-opacity=".16"/><stop offset="1" stop-color="#FFFFFF" stop-opacity=".04"/>
+        </linearGradient>
+        <linearGradient id="sproutG" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#7CE3A8"/><stop offset="1" stop-color="#2FA866"/>
+        </linearGradient>
+      </defs>
+      <ellipse cx="320" cy="512" rx="190" ry="26" fill="#000" opacity=".45"/>
+      <!-- feet -->
+      <ellipse cx="238" cy="492" rx="62" ry="24" fill="#101014" stroke="rgba(255,255,255,.14)"/>
+      <ellipse cx="402" cy="492" rx="62" ry="24" fill="#101014" stroke="rgba(255,255,255,.14)"/>
+      <!-- left arm (down) -->
+      <path d="M118 330 q-52 60 -34 118 q6 20 26 14 q16-5 14-28 q-2-44 16-78 Z" fill="url(#bodyG)" stroke="rgba(255,255,255,.16)"/>
+      <!-- right arm (waving) -->
+      <path d="M512 300 q66-70 52-138 q-4-22-26-18 q-20 4-22 28 q-4 52-38 92 Z" fill="url(#bodyG)" stroke="rgba(255,255,255,.16)"/>
+      <!-- body -->
+      <rect x="118" y="120" width="404" height="356" rx="128" fill="url(#bodyG)" stroke="rgba(255,255,255,.18)" stroke-width="2"/>
+      <rect x="140" y="140" width="360" height="316" rx="108" fill="url(#bellyG)"/>
+      <!-- sprout -->
+      <path d="M320 122 q-4-38 14-58" fill="none" stroke="#2FA866" stroke-width="9" stroke-linecap="round"/>
+      <path d="M334 66 q38-26 66-6 q-4 32-36 38 q-30 4-30-32Z" fill="url(#sproutG)"/>
+      <path d="M332 72 q-34-30-64-14 q0 30 30 38 q28 6 34-24Z" fill="url(#sproutG)" opacity=".85"/>
+      <!-- cheeks -->
+      <ellipse cx="196" cy="330" rx="26" ry="15" fill="#FF7AB8" opacity=".35"/>
+      <ellipse cx="444" cy="330" rx="26" ry="15" fill="#FF7AB8" opacity=".35"/>
+      <!-- FACE = the app icon artwork -->
+      <g>
+        <rect x="178" y="196" width="284" height="150" rx="58" fill="#000"/>
+        <rect x="178" y="196" width="284" height="150" rx="58" fill="none" stroke="#fff" stroke-width="9"/>
+        <rect x="218" y="246" width="150" height="50" rx="25" fill="#fff"/>
+        <rect x="392" y="222" width="42" height="98" rx="21" fill="#0A84FF"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="hero-cta">
+    <a class="btn" href="#downloads">⬇ Download Pip</a>
+    <a class="btn ghost" href="#demo">See Pip in action</a>
+  </div>
+</header>
+
+<section class="wrap" id="expressions">
+  <div class="sec-head">
+    <h2>One face, every mood</h2>
+    <p>Pip's face is the island itself, so it can stretch, squash and grin. Pick an expression — the big Pip updates live.</p>
+  </div>
+  <div class="picker">
+    <div class="picker-stage">
+      <svg id="pickerSvg" viewBox="0 0 640 560" role="img" aria-label="Pip expression preview">
+        <defs>
+          <linearGradient id="bodyG2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#2B2B33"/><stop offset="1" stop-color="#141419"/>
+          </linearGradient>
+          <linearGradient id="bellyG2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#FFFFFF" stop-opacity=".16"/><stop offset="1" stop-color="#FFFFFF" stop-opacity=".04"/>
+          </linearGradient>
+          <linearGradient id="sproutG2" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#7CE3A8"/><stop offset="1" stop-color="#2FA866"/>
+          </linearGradient>
+        </defs>
+        <ellipse cx="320" cy="512" rx="190" ry="26" fill="#000" opacity=".45"/>
+        <ellipse cx="238" cy="492" rx="62" ry="24" fill="#101014" stroke="rgba(255,255,255,.14)"/>
+        <ellipse cx="402" cy="492" rx="62" ry="24" fill="#101014" stroke="rgba(255,255,255,.14)"/>
+        <path d="M118 330 q-52 60 -34 118 q6 20 26 14 q16-5 14-28 q-2-44 16-78 Z" fill="url(#bodyG2)" stroke="rgba(255,255,255,.16)"/>
+        <path d="M512 300 q66-70 52-138 q-4-22-26-18 q-20 4-22 28 q-4 52-38 92 Z" fill="url(#bodyG2)" stroke="rgba(255,255,255,.16)"/>
+        <rect x="118" y="120" width="404" height="356" rx="128" fill="url(#bodyG2)" stroke="rgba(255,255,255,.18)" stroke-width="2"/>
+        <rect x="140" y="140" width="360" height="316" rx="108" fill="url(#bellyG2)"/>
+        <path d="M320 122 q-4-38 14-58" fill="none" stroke="#2FA866" stroke-width="9" stroke-linecap="round"/>
+        <path d="M334 66 q38-26 66-6 q-4 32-36 38 q-30 4-30-32Z" fill="url(#sproutG2)"/>
+        <path d="M332 72 q-34-30-64-14 q0 30 30 38 q28 6 34-24Z" fill="url(#sproutG2)" opacity=".85"/>
+        <ellipse cx="196" cy="330" rx="26" ry="15" fill="#FF7AB8" opacity=".35"/>
+        <ellipse cx="444" cy="330" rx="26" ry="15" fill="#FF7AB8" opacity=".35"/>
+        <g id="pickerFace">
+          <rect x="178" y="196" width="284" height="150" rx="58" fill="#000"/>
+          <rect x="178" y="196" width="284" height="150" rx="58" fill="none" stroke="#fff" stroke-width="9"/>
+          <rect x="218" y="246" width="150" height="50" rx="25" fill="#fff"/>
+          <rect x="392" y="222" width="42" height="98" rx="21" fill="#0A84FF"/>
+        </g>
+      </svg>
+    </div>
+    <div>
+      <div class="expr-name" id="exprName">Happy</div>
+      <p class="expr-desc" id="exprDesc">The default Pip. Calm, friendly, ready to watch your notifications.</p>
+      <div class="chips" id="exprChips"></div>
+      <p class="expr-use"><b>Best for:</b> <span id="exprUse">Hero sections, app store screenshots, onboarding.</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="poses">
+  <div class="sec-head">
+    <h2>Poses for every campaign</h2>
+    <p>Same Pip, different jobs — waving hello, celebrating a release, focusing hard, or crashing after a long day.</p>
+  </div>
+  <div class="grid" id="poseGrid"><!-- pose cards injected by script --></div>
+</section>
+
+<section class="wrap" id="demo">
+  <div class="sec-head">
+    <h2>Pip, living in the island</h2>
+    <p>This is the actual product idea: Pip sits in the compact island and reacts. Click the island to expand it.</p>
+  </div>
+  <div class="demo">
+    <div class="wallpaper"></div>
+    <div class="demo-in">
+      <div class="island" id="demoIsland" title="Click to expand / collapse">
+        <div style="display:flex;align-items:center;gap:12px;width:100%">
+          <div class="mini-face" id="demoFace"></div>
+          <div style="min-width:0">
+            <div class="t1" id="demoTitle">🔔 Spotify · 2 new notifications</div>
+            <div class="t2" id="demoSub">Tap to expand the island</div>
+          </div>
+        </div>
+        <div class="body">
+          <div class="row"><span>🎵</span><span><b>Midnight City</b> · M83</span><span style="margin-left:auto;color:var(--txt3)">now playing</span></div>
+          <div class="row"><span>🔋</span><span>Battery 82% · discharging</span><span style="margin-left:auto;color:var(--txt3)">2h 14m left</span></div>
+          <div class="row"><span>☀️</span><span>21° Sunny in Bengaluru</span><span style="margin-left:auto;color:var(--txt3)">hi 26°</span></div>
+          <div class="row"><span>📅</span><span>Design review · in 12 min</span><span style="margin-left:auto;color:var(--txt3)">14:00</span></div>
+        </div>
+      </div>
+      <div class="demo-btns">
+        <button class="btn on" data-mood="happy" type="button">😊 Happy</button>
+        <button class="btn" data-mood="alert" type="button">🔔 Alert</button>
+        <button class="btn" data-mood="focus" type="button">🎧 Focus</button>
+        <button class="btn" data-mood="sleepy" type="button">😴 Sleepy</button>
+        <button class="btn" data-mood="party" type="button">🎉 Party</button>
+      </div>
+      <p style="color:var(--txt3);font-size:13px;margin-top:14px">Tip: press the mood buttons — Pip's face in the island changes with it.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="downloads">
+  <div class="sec-head">
+    <h2>Take Pip with you</h2>
+    <p>Production-ready assets generated from the same vector artwork. Transparent PNGs for ads and socials, a crisp SVG for the web.</p>
+  </div>
+  <div class="dl-grid">
+    <div class="dl">
+      <h3>🖼️ PNG pack</h3>
+      <p>Transparent renders at 512px and 1024px — hero shots, ad creatives, social posts, stickers.</p>
+      <div class="row">
+        <a class="btn" href="assets/pip-512.png" download>pip-512.png</a>
+        <a class="btn ghost" href="assets/pip-1024.png" download>pip-1024.png</a>
+      </div>
+      <div class="swatch">
+        <span>Brand:</span>
+        <span class="sw" style="background:#0A84FF" title="#0A84FF"></span>#0A84FF
+        <span class="sw" style="background:#121214" title="#121214"></span>#121214
+        <span class="sw" style="background:#F5F5F7" title="#F5F5F7"></span>#F5F5F7
+        <span class="sw" style="background:#FF7AB8" title="#FF7AB8"></span>#FF7AB8
+      </div>
+    </div>
+    <div class="dl">
+      <h3>✒️ Vector + icon</h3>
+      <p>The editable SVG source (recolor, resize, animate) and the original app icon Pip's face is built from.</p>
+      <div class="row">
+        <a class="btn" href="assets/pip.svg" download>pip.svg</a>
+        <a class="btn ghost" href="assets/app.ico" download>app.ico</a>
+      </div>
+      <div class="swatch"><span>Tip: open <code style="background:rgba(255,255,255,.08);padding:2px 7px;border-radius:6px">pip.svg</code> in Figma/Illustrator — every part is a named layer.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="story">
+  <div class="sec-head">
+    <h2>Why Pip looks like that</h2>
+  </div>
+  <div class="story">
+    <div class="card">
+      <h3>🏝️ The face is the product</h3>
+      <p>Notchy's island is a black pill with a white capsule and a blue accent bar. Pip wears that exact artwork as its face, so the mascot and the app icon are instantly recognisable as the same thing — no separate logo needed.</p>
+    </div>
+    <div class="card">
+      <h3>🌱 Soft body, sharp brand</h3>
+      <p>The body uses the island's own dark surface (<code>#121214</code>) with the accent blue (<code>#0A84FF</code>) from <code>IslandWindow.xaml</code>. A tiny sprout, stubby feet and blush cheeks make it a pet instead of a UI widget — friendly enough for ads, still unmistakably Notchy.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-in">
+    <img src="assets/app.ico" alt="">
+    <span>© 2026 Notchy Reimagined · Pip the island pet</span>
+    <span class="right">
+      <a href="https://github.com/anurag-panda-dev/notchy-reimagined" target="_blank" rel="noopener">GitHub</a>
+      <a href="#top">Back to top ↑</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+/* ============ Pip face expressions (the island-as-face) ============ */
+function faceSVG(mood){
+  const base = {pill:[178,212,284,150,58], cap:[218,262,150,50,25], bar:[392,238,42,98,21]};
+  const F = {
+    happy:  `<rect x="178" y="196" width="284" height="150" rx="58" fill="#000"/>
+             <rect x="178" y="196" width="284" height="150" rx="58" fill="none" stroke="#fff" stroke-width="9"/>
+             <rect x="218" y="246" width="150" height="50" rx="25" fill="#fff"/>
+             <rect x="392" y="222" width="42" height="98" rx="21" fill="#0A84FF"/>`,
+    alert:  `<rect x="168" y="196" width="304" height="172" rx="66" fill="#000"/>
+             <rect x="168" y="196" width="304" height="172" rx="66" fill="none" stroke="#fff" stroke-width="9"/>
+             <circle cx="272" cy="272" r="27" fill="#fff"/><circle cx="368" cy="272" r="27" fill="#fff"/>
+             <rect x="248" y="316" width="144" height="26" rx="13" fill="#0A84FF"/>`,
+    focus:  `<rect x="178" y="212" width="284" height="150" rx="58" fill="#000"/>
+             <rect x="178" y="212" width="284" height="150" rx="58" fill="none" stroke="#fff" stroke-width="9"/>
+             <rect x="216" y="268" width="118" height="38" rx="19" fill="#fff"/>
+             <rect x="358" y="268" width="66" height="38" rx="19" fill="#fff" opacity=".35"/>
+             <rect x="392" y="238" width="42" height="98" rx="21" fill="#0A84FF"/>`,
+    sleepy: `<rect x="188" y="228" width="264" height="122" rx="52" fill="#000"/>
+             <rect x="188" y="228" width="264" height="122" rx="52" fill="none" stroke="#fff" stroke-width="9"/>
+             <path d="M232 282 q28 18 56 0" stroke="#fff" stroke-width="11" fill="none" stroke-linecap="round"/>
+             <path d="M352 282 q28 18 56 0" stroke="#fff" stroke-width="11" fill="none" stroke-linecap="round"/>
+             <ellipse cx="320" cy="322" rx="17" ry="11" fill="#0A84FF"/>
+             <text x="428" y="238" font-size="34" fill="#9A9AA3" font-family="inherit" font-weight="700">z</text>
+             <text x="452" y="212" font-size="26" fill="#6E6E78" font-family="inherit" font-weight="700">z</text>`,
+    party:  `<rect x="168" y="198" width="304" height="170" rx="64" fill="#000"/>
+             <rect x="168" y="198" width="304" height="170" rx="64" fill="none" stroke="#fff" stroke-width="9"/>
+             <path d="M228 262 q24-22 48 0" stroke="#fff" stroke-width="12" fill="none" stroke-linecap="round"/>
+             <path d="M364 262 q24-22 48 0" stroke="#fff" stroke-width="12" fill="none" stroke-linecap="round"/>
+             <path d="M272 300 q48 44 96 0 q-10 40-48 40 q-38 0-48-40Z" fill="#fff"/>
+             <circle cx="214" cy="230" r="7" fill="#FFC94D"/><circle cx="434" cy="222" r="7" fill="#FF7AB8"/>
+             <rect x="246" y="216" width="16" height="9" rx="3" fill="#3ED598" transform="rotate(-18 254 220)"/>
+             <rect x="392" y="300" width="16" height="9" rx="3" fill="#0A84FF" transform="rotate(24 400 304)"/>`,
+    love:   `<rect x="178" y="212" width="284" height="150" rx="58" fill="#000"/>
+             <rect x="178" y="212" width="284" height="150" rx="58" fill="none" stroke="#fff" stroke-width="9"/>
+             <path d="M248 300 c-30-26-44-44-44-62 0-16 12-26 26-26 10 0 18 6 22 14 4-8 12-14 22-14 14 0 26 10 26 26 0 18-14 36-44 62Z" fill="#FF7AB8" transform="translate(-14 -6) scale(1.05)"/>
+             <path d="M392 300 c-30-26-44-44-44-62 0-16 12-26 26-26 10 0 18 6 22 14 4-8 12-14 22-14 14 0 26 10 26 26 0 18-14 36-44 62Z" fill="#FF7AB8" transform="translate(28 -6) scale(1.05)"/>
+             <rect x="288" y="316" width="64" height="20" rx="10" fill="#0A84FF"/>`,
+    wow:    `<rect x="174" y="204" width="292" height="162" rx="62" fill="#000"/>
+             <rect x="174" y="204" width="292" height="162" rx="62" fill="none" stroke="#fff" stroke-width="9"/>
+             <circle cx="268" cy="268" r="24" fill="#fff"/><circle cx="372" cy="268" r="24" fill="#fff"/>
+             <circle cx="268" cy="268" r="10" fill="#000"/><circle cx="372" cy="268" r="10" fill="#000"/>
+             <ellipse cx="320" cy="322" rx="20" ry="24" fill="#fff"/>`,
+    music:  `<rect x="178" y="212" width="284" height="150" rx="58" fill="#000"/>
+             <rect x="178" y="212" width="284" height="150" rx="58" fill="none" stroke="#fff" stroke-width="9"/>
+             <path d="M232 270 q26-20 52 0" stroke="#fff" stroke-width="12" fill="none" stroke-linecap="round"/>
+             <path d="M356 270 q26-20 52 0" stroke="#fff" stroke-width="12" fill="none" stroke-linecap="round"/>
+             <path d="M296 330 q24 18 48 0" stroke="#0A84FF" stroke-width="10" fill="none" stroke-linecap="round"/>
+             <text x="416" y="252" font-size="30" fill="#0A84FF" font-family="inherit">♪</text>`,
+    dizzy:  `<rect x="178" y="212" width="284" height="150" rx="58" fill="#000"/>
+             <rect x="178" y="212" width="284" height="150" rx="58" fill="none" stroke="#fff" stroke-width="9"/>
+             <path d="M238 252 l36 36 M274 252 l-36 36" stroke="#fff" stroke-width="11" stroke-linecap="round"/>
+             <path d="M366 252 l36 36 M402 252 l-36 36" stroke="#fff" stroke-width="11" stroke-linecap="round"/>
+             <path d="M292 322 q28-16 56 0" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round"/>`
+  };
+  return F[mood] || F.happy;
+}
+
+const EXPRESSIONS = {
+  happy:{name:"Happy", desc:"The default Pip. Calm, friendly, ready to watch your notifications.", use:"Hero sections, app store screenshots, onboarding."},
+  alert:{name:"Alert!", desc:"Wide-eyed and leaning in — a notification just landed.", use:"Notification feature ads, release announcements."},
+  focus:{name:"In the zone", desc:"Squinting at the task. Pairs with the focus timer and quiet mode.", use:"Focus timer feature, productivity posts."},
+  sleepy:{name:"Sleepy", desc:"Half-asleep after a long day of islands. Maximum coziness.", use:"Night mode, battery saving, downtime posts."},
+  party:{name:"Party", desc:"Grinning with confetti — something shipped and it works.", use:"Launch day, milestones, update celebrations."},
+  love:{name:"In love", desc:"Heart eyes for your favourite apps. Pure brand warmth.", use:"Valentine's / community posts, merch."},
+  wow:{name:"Wow", desc:"Properly surprised. Great for 'you didn't know it could do that?' hooks.", use:"Feature reveal ads, social hooks."},
+  music:{name:"Vibing", desc:"Eyes closed, humming along to the media card.", use:"Media/lyrics feature, Spotify-era posts."},
+  dizzy:{name:"Dizzy", desc:"X_X — it has seen too many notifications. Comic relief.", use:"Memes, bug-fix notes, April Fools."}
+};
+
+/* expression picker */
+const pickerFace = document.getElementById('pickerFace');
+const chipsHost = document.getElementById('exprChips');
+Object.keys(EXPRESSIONS).forEach((mood,i)=>{
+  const b=document.createElement('button');
+  b.type='button'; b.className='chip'+(i===0?' on':''); b.textContent=EXPRESSIONS[mood].name;
+  b.onclick=()=>{
+    document.querySelectorAll('#exprChips .chip').forEach(c=>c.classList.remove('on'));
+    b.classList.add('on');
+    pickerFace.innerHTML = faceSVG(mood);
+    document.getElementById('exprName').textContent = EXPRESSIONS[mood].name;
+    document.getElementById('exprDesc').textContent = EXPRESSIONS[mood].desc;
+    document.getElementById('exprUse').textContent = EXPRESSIONS[mood].use;
+  };
+  chipsHost.appendChild(b);
+});
+
+/* ============ pose SVGs (full Pip, small) ============ */
+function pipSVG(face, opts={}){
+  const armR = opts.wave
+    ? `<path d="M512 300 q66-70 52-138 q-4-22-26-18 q-20 4-22 28 q-4 52-38 92 Z" fill="url(#pBody)" stroke="rgba(255,255,255,.16)"/>`
+    : `<path d="M512 330 q52 60 34 118 q-6 20-26 14 q-16-5-14-28 q2-44-16-78 Z" fill="url(#pBody)" stroke="rgba(255,255,255,.16)"/>`;
+  const armL = opts.cheer
+    ? `<path d="M118 300 q-66-70-52-138 q4-22 26-18 q20 4 22 28 q4 52 38 92 Z" fill="url(#pBody)" stroke="rgba(255,255,255,.16)"/>`
+    : `<path d="M118 330 q-52 60 -34 118 q6 20 26 14 q16-5 14-28 q-2-44 16-78 Z" fill="url(#pBody)" stroke="rgba(255,255,255,.16)"/>`;
+  const extra = opts.extra || '';
+  const tilt = opts.tilt ? ` transform="rotate(${opts.tilt} 320 300)"` : '';
+  return `<svg viewBox="0 0 640 560" role="img" aria-label="Pip pose">
+    <defs>
+      <linearGradient id="pBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B2B33"/><stop offset="1" stop-color="#141419"/></linearGradient>
+      <linearGradient id="pBelly" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".16"/><stop offset="1" stop-color="#FFFFFF" stop-opacity=".04"/></linearGradient>
+      <linearGradient id="pSprout" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7CE3A8"/><stop offset="1" stop-color="#2FA866"/></linearGradient>
+    </defs>
+    <ellipse cx="320" cy="512" rx="190" ry="26" fill="#000" opacity=".45"/>
+    <ellipse cx="238" cy="492" rx="62" ry="24" fill="#101014" stroke="rgba(255,255,255,.14)"/>
+    <ellipse cx="402" cy="492" rx="62" ry="24" fill="#101014" stroke="rgba(255,255,255,.14)"/>
+    ${armL}${armR}
+    <g${tilt}>
+      <rect x="118" y="120" width="404" height="356" rx="128" fill="url(#pBody)" stroke="rgba(255,255,255,.18)" stroke-width="2"/>
+      <rect x="140" y="140" width="360" height="316" rx="108" fill="url(#pBelly)"/>
+      <path d="M320 122 q-4-38 14-58" fill="none" stroke="#2FA866" stroke-width="9" stroke-linecap="round"/>
+      <path d="M334 66 q38-26 66-6 q-4 32-36 38 q-30 4-30-32Z" fill="url(#pSprout)"/>
+      <path d="M332 72 q-34-30-64-14 q0 30 30 38 q28 6 34-24Z" fill="url(#pSprout)" opacity=".85"/>
+      <ellipse cx="196" cy="330" rx="26" ry="15" fill="#FF7AB8" opacity=".35"/>
+      <ellipse cx="444" cy="330" rx="26" ry="15" fill="#FF7AB8" opacity=".35"/>
+      ${face}
+    </g>
+    ${extra}
+  </svg>`;
+}
+
+const POSES = [
+  {title:"Hello!", mood:"happy", opts:{wave:true}, tag:"Hero / landing", desc:"Waving Pip for the homepage and onboarding."},
+  {title:"We shipped it!", mood:"party", opts:{cheer:true}, tag:"Launch day", desc:"Both arms up for release notes and changelogs."},
+  {title:"Deep focus", mood:"focus", opts:{}, tag:"Feature ad", desc:"Headphones on, distractions off. Focus timer energy.", extra:`<g><rect x="150" y="196" width="340" height="64" rx="32" fill="#0A84FF"/><rect x="150" y="196" width="340" height="64" rx="32" fill="none" stroke="#0A84FF" stroke-width="6"/><rect x="136" y="232" width="34" height="86" rx="17" fill="#0A84FF"/><rect x="470" y="232" width="34" height="86" rx="17" fill="#0A84FF"/></g>`},
+  {title:"New notification!", mood:"alert", opts:{tilt:-4}, tag:"Social post", desc:"Leaning in, eyes wide — something just arrived."},
+  {title:"Now playing", mood:"music", opts:{}, tag:"Media feature", desc:"Vibing to the synced lyrics on the media card.", extra:`<text x="478" y="180" font-size="44" fill="#0A84FF">♪</text><text x="516" y="140" font-size="32" fill="#FF7AB8">♫</text>`},
+  {title:"Five more minutes", mood:"sleepy", opts:{tilt:5}, tag:"Night / battery", desc:"Pip after a long day of islands. Zzz."}
+];
+const poseGrid=document.getElementById('poseGrid');
+POSES.forEach(p=>{
+  const card=document.createElement('div'); card.className='pose';
+  card.innerHTML = pipSVG(faceSVG(p.mood), {...p.opts, extra:p.extra||''}) +
+    `<h3>${p.title}</h3><p>${p.desc}</p><span class="tag">${p.tag}</span>`;
+  poseGrid.appendChild(card);
+});
+
+/* ============ live island demo ============ */
+const demoFace=document.getElementById('demoFace');
+const demoIsland=document.getElementById('demoIsland');
+const demoTitle=document.getElementById('demoTitle');
+const demoSub=document.getElementById('demoSub');
+function miniFace(mood){
+  return `<svg viewBox="130 170 380 240" role="img" aria-label="Pip face">${faceSVG(mood)}</svg>`;
+}
+demoFace.innerHTML = miniFace('happy');
+demoIsland.addEventListener('click',()=>demoIsland.classList.toggle('open'));
+document.querySelectorAll('.demo-btns .btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.demo-btns .btn').forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on');
+    const mood=btn.dataset.mood;
+    demoFace.innerHTML = miniFace(mood);
+    const lines={
+      happy:["🔔 Spotify · 2 new notifications","Tap to expand the island"],
+      alert:["🔔 New notification!","Someone is trying to reach you"],
+      focus:["🎧 Focus · 18:42 remaining","Quiet mode is on"],
+      sleepy:["😴 Pip is winding down","Battery saver vibes"],
+      party:["🎉 v1.1.0 just shipped!","Tap to see what's new"]
+    };
+    demoTitle.textContent=lines[mood][0];
+    demoSub.textContent=lines[mood][1];
+    demoIsland.classList.add('open');
+  });
+});
+</script>
+</body>
+</html>
