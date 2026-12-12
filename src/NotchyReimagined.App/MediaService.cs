@@ -348,6 +348,13 @@ internal sealed class MediaService
         try { await s.TryChangePlaybackPositionAsync(position.Ticks); } catch { }
     }
 
+    /// <summary>Sets the master volume (0..1) — used by the island volume slider.</summary>
+    public void SetVolume(float level)
+    {
+        try { AudioEndpoint.SetMasterVolume(level); }
+        catch (Exception ex) { Log.Error(ex); }
+    }
+
     /// <summary>Brings the source app (Spotify, browser...) to the front.</summary>
     public void ActivateSourceApp()
     {

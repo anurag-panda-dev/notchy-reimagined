@@ -58,6 +58,14 @@ internal sealed class TrayIcon : IDisposable
         focus.Click += (_, _) => _app.ToggleFocus();
         menu.Items.Add(focus);
 
+        var screenshot = new WinForms.ToolStripMenuItem("Take screenshot");
+        screenshot.Click += (_, _) => _app.TakeScreenshot();
+        menu.Items.Add(screenshot);
+
+        var updates = new WinForms.ToolStripMenuItem("Check for updates");
+        updates.Click += async (_, _) => await _app.CheckForUpdatesManualAsync();
+        menu.Items.Add(updates);
+
         menu.Items.Add(new WinForms.ToolStripSeparator());
         menu.Items.Add("Exit", null, (_, _) => _app.ExitApp());
 

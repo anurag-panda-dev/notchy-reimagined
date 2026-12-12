@@ -48,8 +48,9 @@
 | Play/pause control | ✅ | Global shortcuts |
 | Previous track | ✅ | Global shortcuts |
 | Next track | ✅ | Global shortcuts |
-| Playback progress bar | ⚠️ | Seek functionality pending |
-| Volume controls | ⚠️ | Volume peek card on change; island slider deferred |
+| Playback progress bar | ✅ | Seekable slider on the media card |
+| Volume controls | ✅ | Volume peek card with draggable slider (Core Audio) |
+| Synced lyrics | ✅ | LRCLIB synced lyrics, current + previous line on media card |
 | Media session switching | ⚠️ | GSMTC feature |
 | Expanded media player interface | ✅ | Island state |
 
@@ -75,7 +76,8 @@
 
 | Feature | Status | Notes |
 |---------|--------|-------|
-| Screenshot shortcuts | ⚠️ | System integration needed |
+| Screenshot shortcuts | ✅ | Hotkey/tray copies primary monitor to clipboard |
+| Calendar (ICS feeds) | ✅ | Public ICS URLs, RRULE expansion, next-event card + 15-min alerts |
 | Screen recording | ❌ | Not verified in original |
 | Clipboard notifications | ✅ | History tracking |
 | Clipboard history (re-copy) | ✅ | Text history with dedupe/cap, click to re-copy, pause/clear |
@@ -87,7 +89,7 @@
 | Quick settings panel | ✅ | Settings toggle |
 | Application shortcuts | ✅ | Launchers |
 | Custom actions | ⚠️ | URL schemes |
-| Keyboard shortcuts | ✅ | Configurable |
+| Keyboard shortcuts | ✅ | Configurable global hotkeys (toggle island, media, screenshot) |
 
 ## 6. Customization
 
@@ -119,7 +121,7 @@
 | Minimize to tray | ✅ | Window behavior |
 | Global keyboard shortcuts | ✅ | Configurable |
 | Settings persistence | ✅ | JSON/SQLite storage |
-| Update mechanism | ⚠️ | GitHub releases |
+| Update mechanism | ✅ | GitHub releases check on startup + tray; click opens release page |
 | Crash recovery | ⚠️ | Last state persistence |
 | Logging | ✅ | Debug/error logs |
 | Error reporting | ⚠️ | Silent handling |

@@ -441,7 +441,7 @@ public class PureLogicTests
         Assert.Equal("\uE74C", VolumeLogic.Icon(0.9f, muted: false));
     }
 
-    // ---------------------------------------------------------------- FriendlyName
+[Earlier new_content for tests/NotchyReimagined.UnitTests/Tests.cs (12098 chars, already written to disk). The module surface below may not show every signature you need — re-read with read_file before editing this file again, OR before importing/calling anything from it in another file. Do not recreate it from scratch and do not guess a function's parameters from memory.]
 
     [Fact]
     public void FriendlyName_KnownApps()

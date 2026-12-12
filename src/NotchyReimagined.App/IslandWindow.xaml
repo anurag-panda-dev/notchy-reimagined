@@ -176,6 +176,7 @@
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
 
                     <!-- volume peek -->
@@ -191,9 +192,8 @@
                             <TextBlock x:Name="VolumeIcon" Grid.Column="0" Text="&#xE74C;"
                                        FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="17"
                                        Foreground="{StaticResource TextPrimary}" VerticalAlignment="Center" Margin="0,0,10,0" />
-                            <ProgressBar x:Name="VolumeBar" Grid.Column="1" Minimum="0" Maximum="100" Value="50"
-                                         Height="6" VerticalAlignment="Center" Foreground="{StaticResource AccentBrush}"
-                                         Background="#33FFFFFF" BorderThickness="0" />
+                            <Slider x:Name="VolumeBar" Grid.Column="1" Minimum="0" Maximum="100" Value="50"
+                                    VerticalAlignment="Center" ToolTip="Drag to change volume" />
                             <TextBlock x:Name="VolumeText" Grid.Column="2" FontSize="12.5" FontWeight="SemiBold"
                                        Foreground="{StaticResource TextPrimary}" VerticalAlignment="Center" Margin="10,0,0,0" />
                         </Grid>
@@ -286,8 +286,19 @@
                         </StackPanel>
                     </Border>
 
+                    <!-- calendar -->
+                    <Border x:Name="CalendarCard" Grid.Row="5" CornerRadius="18" Background="{StaticResource CardBg}"
+                            BorderBrush="{StaticResource CardStroke}" BorderThickness="1" Padding="12,10"
+                            Margin="0,0,0,8" Visibility="Collapsed">
+                        <StackPanel>
+                            <TextBlock Text="Calendar" FontSize="13" FontWeight="SemiBold"
+                                       Foreground="{StaticResource TextPrimary}" Margin="0,0,0,6" />
+                            <StackPanel x:Name="CalendarHost" />
+                        </StackPanel>
+                    </Border>
+
                     <!-- media player -->
-                    <Border x:Name="MediaCard" Grid.Row="5" CornerRadius="18" Background="{StaticResource CardBg}"
+                    <Border x:Name="MediaCard" Grid.Row="6" CornerRadius="18" Background="{StaticResource CardBg}"
                             BorderBrush="{StaticResource CardStroke}" BorderThickness="1" Padding="12,10">
                         <StackPanel>
                             <Grid>
@@ -314,6 +325,12 @@
                                                Foreground="{StaticResource TextSecondary}" TextTrimming="CharacterEllipsis" />
                                     <TextBlock x:Name="MediaSource" FontSize="11"
                                                Foreground="{StaticResource TextTertiary}" TextTrimming="CharacterEllipsis" />
+                                    <TextBlock x:Name="MediaLyricsPrev" FontSize="11.5"
+                                               Foreground="{StaticResource TextTertiary}" TextTrimming="CharacterEllipsis"
+                                               Visibility="Collapsed" Margin="0,3,0,0" />
+                                    <TextBlock x:Name="MediaLyrics" FontSize="12.5" FontWeight="SemiBold"
+                                               Foreground="{StaticResource TextPrimary}" TextTrimming="CharacterEllipsis"
+                                               Visibility="Collapsed" Margin="0,1,0,0" />
                                 </StackPanel>
 
                                 <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">

@@ -126,6 +126,33 @@ public sealed class Settings
     /// <summary>Custom WAV path for the notification sound (empty = Windows default).</summary>
     public string SoundFile { get; set; } = "";
 
+    // ---- Lyrics / calendar / hotkeys / updates (Milestone 10) -------------
+
+    /// <summary>Show the current synced lyric line on the media card (LRCLIB).</summary>
+    public bool ShowLyrics { get; set; } = true;
+
+    /// <summary>Show upcoming calendar events (public ICS feeds) on the island.</summary>
+    public bool ShowCalendar { get; set; }
+
+    /// <summary>Public ICS feed URLs (https only).</summary>
+    public List<string> CalendarUrls { get; set; } = new();
+
+    /// <summary>Minutes between calendar feed refreshes.</summary>
+    public int CalendarRefreshMinutes { get; set; } = 60;
+
+    /// <summary>Register the global hotkeys below.</summary>
+    public bool GlobalHotkeys { get; set; } = true;
+    public string HotkeyToggleIsland { get; set; } = "Ctrl+Alt+N";
+    public string HotkeyPlayPause { get; set; } = "Ctrl+Alt+Space";
+    public string HotkeyNext { get; set; } = "Ctrl+Alt+Right";
+    public string HotkeyPrev { get; set; } = "Ctrl+Alt+Left";
+
+    /// <summary>Check GitHub releases for a newer version on startup.</summary>
+    public bool CheckUpdates { get; set; } = true;
+
+    /// <summary>Hotkey that copies a screenshot of the primary monitor to the clipboard (empty = off).</summary>
+    public string ScreenshotHotkey { get; set; } = "Ctrl+Alt+S";
+
     /// <summary>Start with Windows (HKCU Run key).</summary>
     public bool StartWithWindows { get; set; }
 
@@ -201,5 +228,20 @@ public sealed class Settings
         WeatherLat = Math.Clamp(WeatherLat, -90, 90);
         WeatherLon = Math.Clamp(WeatherLon, -180, 180);
         WeatherCity ??= "";
+        CalendarRefreshMinutes = Math.Clamp(CalendarRefreshMinutes, 5, 1440);
+        CalendarUrls ??= new List<string>();
+        CalendarUrls = CalendarUrls
+            .Where(u => !string.IsNullOrWhiteSpace(u) && u.Trim().StartsWith("https://", StringComparison.OrdinalIgnoreCase))
+            .Select(u => u.Trim())
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .Take(10)
+            .ToList();
+        HotkeyToggleIsland = HotkeyParser.IsValid(HotkeyToggleIsland) ? HotkeyToggleIsland : "Ctrl+Alt+N";
+        HotkeyPlayPause = HotkeyParser.IsValid(HotkeyPlayPause) ? HotkeyPlayPause : "Ctrl+Alt+Space";
+        HotkeyNext = HotkeyParser.IsValid(HotkeyNext) ? HotkeyNext : "Ctrl+Alt+Right";
+        HotkeyPrev = HotkeyParser.IsValid(HotkeyPrev) ? HotkeyPrev : "Ctrl+Alt+Left";
+        ScreenshotHotkey = string.IsNullOrWhiteSpace(ScreenshotHotkey) || HotkeyParser.IsValid(ScreenshotHotkey)
+            ? ScreenshotHotkey?.Trim() ?? ""
+            : "Ctrl+Alt+S";
     }
 }

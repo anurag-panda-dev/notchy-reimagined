@@ -61,6 +61,8 @@ internal static class Native
     [DllImport("user32.dll")] private static extern bool ShowWindow(IntPtr hWnd, int nCmdShow);
     [DllImport("user32.dll")] private static extern IntPtr SetWinEventHook(uint eventMin, uint eventMax, IntPtr hmod, WinEventProc proc, uint idProcess, uint idThread, uint flags);
     [DllImport("user32.dll")] private static extern bool UnhookWinEvent(IntPtr hook);
+    [DllImport("user32.dll", SetLastError = true)] public static extern bool RegisterHotKey(IntPtr hWnd, int id, uint fsModifiers, uint vk);
+    [DllImport("user32.dll", SetLastError = true)] public static extern bool UnregisterHotKey(IntPtr hWnd, int id);
 
     public delegate void WinEventProc(IntPtr hook, uint evt, IntPtr hwnd, int idObject, int idChild, uint thread, uint time);
 
@@ -190,6 +192,52 @@ internal static class Native
     {
         try { Process.Start(new ProcessStartInfo(uri) { UseShellExecute = true }); }
         catch (Exception ex) { Log.Error(ex); }
+    }
+
+    /// <summary>
+    /// Copies a bitmap of the primary monitor to the clipboard (WPF Clipboard).
+    /// Retries briefly when another app holds the clipboard open. Returns success.
+    /// </summary>
+    public static bool CaptureScreenToClipboard()
+    {
+        try
+        {
+            var (bounds, _) = GetTargetMonitor(primary: true);
+            using var bmp = new System.Drawing.Bitmap(bounds.Width, bounds.Height);
+            using (var g = System.Drawing.Graphics.FromImage(bmp))
+                g.CopyFromScreen(bounds.Left, bounds.Top, 0, 0, bmp.Size);
+
+            var copy = new System.Windows.Media.Imaging.BitmapImage();
+            using (var ms = new MemoryStream())
+            {
+                bmp.Save(ms, System.Drawing.Imaging.ImageFormat.Png);
+                ms.Position = 0;
+                copy.BeginInit();
+                copy.CacheOption = System.Windows.Media.Imaging.BitmapCacheOption.OnLoad;
+                copy.StreamSource = ms;
+                copy.EndInit();
+                copy.Freeze();
+            }
+
+            for (int attempt = 0; attempt < 5; attempt++)
+            {
+                try
+                {
+                    System.Windows.Clipboard.SetImage(copy);
+                    return true;
+                }
+                catch (System.Runtime.InteropServices.ExternalException)
+                {
+                    System.Threading.Thread.Sleep(120); // clipboard busy — retry
+                }
+            }
+            return false;
+        }
+        catch (Exception ex)
+        {
+            Log.Error(ex);
+            return false;
+        }
     }
 
     /// <summary>Restore (if minimised) and bring a window to the front.</summary>

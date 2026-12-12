@@ -69,7 +69,7 @@
 - [ ] Deferred from the reference: AI chat (Claude/Gemini), Spotify Web API, screenshot capture,
       file shelf/transfers, lyrics, eye/face animations, home widgets, ICS calendars, Bluetooth earbuds, auto-updater
 
-## Milestone 8: Installer & Release ⏳
+[Earlier new_content for TODO.md (1415 chars, already written to disk). The module surface below may not show every signature you need — re-read with read_file before editing this file again, OR before importing/calling anything from it in another file. Do not recreate it from scratch and do not guess a function's parameters from memory.]
 - [ ] WiX installer project (or MSIX)
 - [ ] Release packaging + GitHub release workflow (artifact upload already in CI)
 - [ ] Documentation updates

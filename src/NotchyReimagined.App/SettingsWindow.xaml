@@ -136,6 +136,42 @@
                 <CheckBox x:Name="VolumePeekCheck" Content="Peek a volume card when the volume changes" />
                 <CheckBox x:Name="NotifyQuietCheck" Content="Do Not Disturb — notifications to history only, Windows banners silenced" />
 
+                <TextBlock Style="{StaticResource SectionTitle}" Text="Lyrics &amp; calendar" />
+                <CheckBox x:Name="ShowLyricsCheck" Content="Show synced lyrics on the media card (LRCLIB)" />
+                <CheckBox x:Name="ShowCalendarCheck" Content="Show upcoming events from ICS feeds" />
+                <TextBlock Text="Refresh feeds every (minutes)" />
+                <Slider x:Name="CalendarRefreshSlider" Minimum="5" Maximum="1440" TickFrequency="5" />
+                <TextBlock Text="Calendar feed URLs (one per line, https only)" />
+                <TextBox x:Name="CalendarUrlsBox" AcceptsReturn="True" Height="70" Margin="0,2,0,8"
+                         Background="#2A2A2E" Foreground="#F5F5F7" BorderBrush="#3A3A40" Padding="6" />
+                <TextBlock Style="{StaticResource Hint}"
+                           Text="Public ICS feeds only (e.g. your Google/Outlook shared calendar link). Events starting within 15 minutes peek on the island." />
+
+                <TextBlock Style="{StaticResource SectionTitle}" Text="Global hotkeys" />
+                <CheckBox x:Name="GlobalHotkeysCheck" Content="Enable global hotkeys" />
+                <TextBlock Text="Toggle island" />
+                <TextBox x:Name="HotkeyToggleBox" Margin="0,2,0,4" Background="#2A2A2E" Foreground="#F5F5F7"
+                         BorderBrush="#3A3A40" Padding="6" />
+                <TextBlock Text="Play / pause" />
+                <TextBox x:Name="HotkeyPlayPauseBox" Margin="0,2,0,4" Background="#2A2A2E" Foreground="#F5F5F7"
+                         BorderBrush="#3A3A40" Padding="6" />
+                <TextBlock Text="Next track" />
+                <TextBox x:Name="HotkeyNextBox" Margin="0,2,0,4" Background="#2A2A2E" Foreground="#F5F5F7"
+                         BorderBrush="#3A3A40" Padding="6" />
+                <TextBlock Text="Previous track" />
+                <TextBox x:Name="HotkeyPrevBox" Margin="0,2,0,4" Background="#2A2A2E" Foreground="#F5F5F7"
+                         BorderBrush="#3A3A40" Padding="6" />
+                <TextBlock Style="{StaticResource Hint}"
+                           Text="Format: modifiers + key, e.g. Ctrl+Alt+N, Ctrl+Alt+Space, Alt+F9. Leave the screenshot hotkey empty to disable it." />
+
+                <TextBlock Style="{StaticResource SectionTitle}" Text="Updates &amp; screenshot" />
+                <CheckBox x:Name="CheckUpdatesCheck" Content="Check for updates on startup (GitHub releases)" />
+                <TextBlock Text="Screenshot hotkey (empty = off)" />
+                <TextBox x:Name="ScreenshotHotkeyBox" Margin="0,2,0,4" Background="#2A2A2E" Foreground="#F5F5F7"
+                         BorderBrush="#3A3A40" Padding="6" />
+                <TextBlock Style="{StaticResource Hint}"
+                           Text="The screenshot hotkey copies the primary monitor to the clipboard. You can also use the tray menu." />
+
                 <TextBlock Style="{StaticResource SectionTitle}" Text="Notifications" />
                 <TextBlock Text="How to handle incoming notifications" />
                 <ComboBox x:Name="SuppressionCombo">

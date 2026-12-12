@@ -61,6 +61,18 @@ public partial class SettingsWindow : Window
         VolumePeekCheck.IsChecked = _draft.VolumePeek;
         NotifyQuietCheck.IsChecked = _draft.NotifyQuiet;
 
+        ShowLyricsCheck.IsChecked = _draft.ShowLyrics;
+        ShowCalendarCheck.IsChecked = _draft.ShowCalendar;
+        CalendarRefreshSlider.Value = _draft.CalendarRefreshMinutes;
+        CalendarUrlsBox.Text = string.Join(Environment.NewLine, _draft.CalendarUrls);
+        GlobalHotkeysCheck.IsChecked = _draft.GlobalHotkeys;
+        HotkeyToggleBox.Text = _draft.HotkeyToggleIsland;
+        HotkeyPlayPauseBox.Text = _draft.HotkeyPlayPause;
+        HotkeyNextBox.Text = _draft.HotkeyNext;
+        HotkeyPrevBox.Text = _draft.HotkeyPrev;
+        CheckUpdatesCheck.IsChecked = _draft.CheckUpdates;
+        ScreenshotHotkeyBox.Text = _draft.ScreenshotHotkey;
+
         SelectByTag(SuppressionCombo, _draft.Suppression);
         ClearCentreCheck.IsChecked = _draft.ClearCentreOnStart;
         PollSlider.Value = _draft.NotificationPollMs;
@@ -106,6 +118,17 @@ public partial class SettingsWindow : Window
             App.Settings.BatteryLowPercent = _draft.BatteryLowPercent;
             App.Settings.VolumePeek = _draft.VolumePeek;
             App.Settings.NotifyQuiet = _draft.NotifyQuiet;
+            App.Settings.ShowLyrics = _draft.ShowLyrics;
+            App.Settings.ShowCalendar = _draft.ShowCalendar;
+            App.Settings.CalendarRefreshMinutes = _draft.CalendarRefreshMinutes;
+            App.Settings.CalendarUrls = _draft.CalendarUrls;
+            App.Settings.GlobalHotkeys = _draft.GlobalHotkeys;
+            App.Settings.HotkeyToggleIsland = _draft.HotkeyToggleIsland;
+            App.Settings.HotkeyPlayPause = _draft.HotkeyPlayPause;
+            App.Settings.HotkeyNext = _draft.HotkeyNext;
+            App.Settings.HotkeyPrev = _draft.HotkeyPrev;
+            App.Settings.CheckUpdates = _draft.CheckUpdates;
+            App.Settings.ScreenshotHotkey = _draft.ScreenshotHotkey;
             App.Settings.Suppression = _draft.Suppression;
             App.Settings.ClearCentreOnStart = _draft.ClearCentreOnStart;
             App.Settings.NotificationPollMs = _draft.NotificationPollMs;
@@ -156,6 +179,22 @@ public partial class SettingsWindow : Window
         _draft.BatteryLowPercent = (int)Math.Round(BatteryLowSlider.Value);
         _draft.VolumePeek = VolumePeekCheck.IsChecked == true;
         _draft.NotifyQuiet = NotifyQuietCheck.IsChecked == true;
+
+        _draft.ShowLyrics = ShowLyricsCheck.IsChecked == true;
+        _draft.ShowCalendar = ShowCalendarCheck.IsChecked == true;
+        _draft.CalendarRefreshMinutes = (int)Math.Round(CalendarRefreshSlider.Value);
+        _draft.CalendarUrls = CalendarUrlsBox.Text
+            .Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries)
+            .Select(s => s.Trim())
+            .Where(s => s.Length > 0)
+            .ToList();
+        _draft.GlobalHotkeys = GlobalHotkeysCheck.IsChecked == true;
+        _draft.HotkeyToggleIsland = HotkeyToggleBox.Text.Trim();
+        _draft.HotkeyPlayPause = HotkeyPlayPauseBox.Text.Trim();
+        _draft.HotkeyNext = HotkeyNextBox.Text.Trim();
+        _draft.HotkeyPrev = HotkeyPrevBox.Text.Trim();
+        _draft.CheckUpdates = CheckUpdatesCheck.IsChecked == true;
+        _draft.ScreenshotHotkey = ScreenshotHotkeyBox.Text.Trim();
 
         _draft.Suppression = SelectedTag(SuppressionCombo) ?? "delayed";
         _draft.ClearCentreOnStart = ClearCentreCheck.IsChecked == true;

@@ -40,6 +40,8 @@ public partial class IslandWindow : Window
     private readonly DispatcherTimer _volumeHide = new();
     private bool _volumePeekActive;
     private bool _clipboardPaused;
+    private bool _volumeDragging;
+    private string? _pendingOpenUrl;
 
     private bool _expanded;
     private bool _hovering;
@@ -67,6 +69,22 @@ public partial class IslandWindow : Window
             _volumePeekActive = false;
             VolumeCard.Visibility = Visibility.Collapsed;
             if (_expanded) RefreshExpandedHeight();
+        };
+
+        VolumeBar.PreviewMouseDown += (_, _) => _volumeDragging = true;
+        VolumeBar.PreviewMouseUp += (_, _) =>
+        {
+            _volumeDragging = false;
+            ArmVolumeHide();
+        };
+        VolumeBar.ValueChanged += (_, _) =>
+        {
+            if (!_volumeDragging) return;
+            float level = (float)(VolumeBar.Value / 100.0);
+            _media.SetVolume(level);
+            VolumeIcon.Text = VolumeLogic.Icon(level, muted: false);
+            VolumeText.Text = $"{VolumeLogic.Percent(level)}%";
+            ArmVolumeHide();
         };
 
         FocusToggleButton.Click += (_, _) => (Application.Current as App)?.ToggleFocus();
@@ -206,14 +224,20 @@ public partial class IslandWindow : Window
         get
         {
             double h = 44 + _groups.Count * 96;
-            if (_media.HasSession && App.Settings.ShowMedia) h += 118;
+            if (_media.HasSession && App.Settings.ShowMedia) h += 118 + LyricsExtraHeight;
             if (_volumePeekActive) h += 52;
             if (FocusCard.Visibility == Visibility.Visible) h += 104;
             if (WeatherCard.Visibility == Visibility.Visible) h += 150;
             if (ClipboardCard.Visibility == Visibility.Visible) h += 44 + ClipboardHost.Children.Count * 34;
+            if (CalendarCard.Visibility == Visibility.Visible) h += 40 + CalendarHost.Children.Count * 30;
             return h;
         }
     }
+
+    /// <summary>Extra media-card height when lyric lines are showing (prev 16 + current 18).</summary>
+    private double LyricsExtraHeight =>
+        (MediaLyrics.Visibility == Visibility.Visible ? 18 : 0) +
+        (MediaLyricsPrev.Visibility == Visibility.Visible ? 16 : 0);
 
     private IEasingFunction Easing =>
         App.Settings.AnimationStyle == "smooth"
@@ -303,7 +327,8 @@ public partial class IslandWindow : Window
         if (e.OriginalSource is FrameworkElement fe &&
             (IsDescendantOf(fe, MediaCard) || IsDescendantOf(fe, FocusCard) ||
              IsDescendantOf(fe, ClipboardCard) || IsDescendantOf(fe, WeatherCard) ||
-             IsDescendantOf(fe, VolumeCard) || IsDescendantOf(fe, NotificationsHost)))
+             IsDescendantOf(fe, VolumeCard) || IsDescendantOf(fe, CalendarCard) ||
+             IsDescendantOf(fe, NotificationsHost)))
             return;
         if (_expanded) Collapse();
         else Expand();
@@ -381,7 +406,11 @@ public partial class IslandWindow : Window
         RefreshFocusCard();
         RefreshWeatherCard();
         RefreshClipboardCard();
+        RefreshCalendarCard();
     }
+
+    /// <summary>URL opened when the next notification card is clicked (update notifications).</summary>
+    public void SetPendingOpenUrl(string url) => _pendingOpenUrl = url;
 
     // ------------------------------------------------------------------ notification actions
 
@@ -409,7 +438,15 @@ public partial class IslandWindow : Window
     {
         if (sender is FrameworkElement fe && fe.DataContext is NotificationGroup group)
         {
-            Native.OpenApp(group.AppId);
+            if (_pendingOpenUrl != null)
+            {
+                Native.OpenUri(_pendingOpenUrl);
+                _pendingOpenUrl = null;
+            }
+            else
+            {
+                Native.OpenApp(group.AppId);
+            }
             DismissGroup(group);
         }
     }
@@ -427,6 +464,11 @@ public partial class IslandWindow : Window
         VolumeCard.Visibility = Visibility.Visible;
         if (!_expanded) Expand();
         else RefreshExpandedHeight();
+        ArmVolumeHide();
+    }
+
+    private void ArmVolumeHide()
+    {
         _volumeHide.Stop();
         _volumeHide.Interval = TimeSpan.FromSeconds(2);
         _volumeHide.Start();
@@ -446,9 +488,94 @@ public partial class IslandWindow : Window
         FocusTimeText.Text = $"{(int)r.TotalMinutes:00}:{r.Seconds:00}";
         FocusBar.Value = focus.Progress * 100;
         FocusToggleButton.Content = focus.Running ? "\uE769" : "\uE768";
-        FocusDoneText.Text = focus.CompletedToday > 0
-            ? $"{focus.CompletedToday} session{(focus.CompletedToday == 1 ? "" : "s")} done today"
-            : "";
+        var done = new List<string>();
+        if (focus.CompletedToday > 0)
+            done.Add($"{focus.CompletedToday} session{(focus.CompletedToday == 1 ? "" : "s")} done today");
+        if (focus.StreakDays > 1)
+            done.Add($"{focus.StreakDays}-day streak");
+        FocusDoneText.Text = string.Join(" · ", done);
+    }
+
+    // ------------------------------------------------------------------ calendar card
+
+    public void RefreshCalendarCard()
+    {
+        var app = Application.Current as App;
+        var calendar = app?.Calendar;
+        if (calendar == null || !App.Settings.ShowCalendar || calendar.Upcoming.Count == 0)
+        {
+            CalendarCard.Visibility = Visibility.Collapsed;
+            if (_expanded) RefreshExpandedHeight();
+            return;
+        }
+
+        CalendarHost.Children.Clear();
+        var now = DateTimeOffset.Now;
+        foreach (var e in calendar.Upcoming.Take(3))
+        {
+            var row = new Grid { Margin = new Thickness(0, 2, 0, 2) };
+            row.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+            row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+            row.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+
+            var when = new TextBlock
+            {
+                Text = e.AllDay ? e.Start.ToString("ddd") : e.Start.ToString("HH:mm"),
+                FontSize = 12,
+                FontWeight = FontWeights.SemiBold,
+                Foreground = (Brush)FindResource("TextPrimary"),
+                VerticalAlignment = VerticalAlignment.Center,
+            };
+            var title = new TextBlock
+            {
+                Text = string.IsNullOrEmpty(e.Location) ? e.Title : $"{e.Title} · {e.Location}",
+                FontSize = 12.5,
+                Foreground = (Brush)FindResource("TextPrimary"),
+                TextTrimming = TextTrimming.CharacterEllipsis,
+                VerticalAlignment = VerticalAlignment.Center,
+                Margin = new Thickness(10, 0, 8, 0),
+            };
+            Grid.SetColumn(title, 1);
+            var eta = new TextBlock
+            {
+                Text = IcsParser.StartsIn(e, now),
+                FontSize = 11,
+                Foreground = (Brush)FindResource("TextTertiary"),
+                VerticalAlignment = VerticalAlignment.Center,
+            };
+            Grid.SetColumn(eta, 2);
+            row.Children.Add(when);
+            row.Children.Add(title);
+            row.Children.Add(eta);
+            CalendarHost.Children.Add(row);
+        }
+
+        CalendarCard.Visibility = Visibility.Visible;
+        if (_expanded) RefreshExpandedHeight();
+    }
+
+    // ------------------------------------------------------------------ lyrics
+
+    /// <summary>Updates the lyric lines from the current playback position (called on the media tick).</summary>
+    public void RefreshLyrics()
+    {
+        var app = Application.Current as App;
+        var lyrics = app?.Lyrics;
+        if (lyrics == null || !App.Settings.ShowLyrics || lyrics.Current.Count == 0 || !_media.HasSession)
+        {
+            MediaLyrics.Visibility = Visibility.Collapsed;
+            MediaLyricsPrev.Visibility = Visibility.Collapsed;
+            return;
+        }
+
+        var pos = _media.Position;
+        string current = lyrics.LineAt(pos);
+        string prev = lyrics.PreviousLineAt(pos);
+
+        MediaLyrics.Text = current;
+        MediaLyrics.Visibility = string.IsNullOrEmpty(current) ? Visibility.Collapsed : Visibility.Visible;
+        MediaLyricsPrev.Text = prev;
+        MediaLyricsPrev.Visibility = string.IsNullOrEmpty(prev) ? Visibility.Collapsed : Visibility.Visible;
     }
 
     // ------------------------------------------------------------------ weather card
@@ -646,6 +773,16 @@ public partial class IslandWindow : Window
             return;
         }
 
+        var calendar = app?.Calendar;
+        if (App.Settings.ShowCalendar && calendar is { Upcoming.Count: > 0 })
+        {
+            var next = calendar.Upcoming[0];
+            CompactRight.Text = next.AllDay
+                ? $"📅 {next.Title}"
+                : $"📅 {next.Start:HH:mm} {next.Title}";
+            return;
+        }
+
         CompactRight.Text = DateTime.Now.ToString("HH:mm");
     }
 
@@ -668,6 +805,7 @@ public partial class IslandWindow : Window
         }
         RefreshPlayback();
         RefreshMediaProgress();
+        RefreshLyrics();
         if (_media.HasSession) _mediaTick.Start(); else _mediaTick.Stop();
     }
 
@@ -685,6 +823,7 @@ public partial class IslandWindow : Window
         if (!_seeking) MediaSeek.Value = Math.Clamp(_media.Position.TotalSeconds, 0, MediaSeek.Maximum);
         MediaPosition.Text = FormatTime(_media.Position);
         MediaDuration.Text = dur > TimeSpan.Zero ? FormatTime(dur) : "--:--";
+        RefreshLyrics();
     }
 
     private static string FormatTime(TimeSpan t)

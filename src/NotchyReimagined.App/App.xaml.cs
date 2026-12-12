@@ -26,11 +26,19 @@ public partial class App : Application
     private WeatherService? _weather;
     private FocusTimer? _focus;
     private ClipboardHistory? _clipboard;
+    private LyricsService? _lyrics;
+    private CalendarService? _calendar;
+    private UpdateChecker? _updates;
+    private GlobalHotkeys? _hotkeys;
     private DispatcherTimer? _focusTick;
     private DispatcherTimer? _weatherTick;
+    private DispatcherTimer? _calendarTick;
     private int? _lastBatteryPercent;
     private bool _lastBatteryCharging;
     private string _ownClipboardCopy = "";
+    private string _lyricsForKey = "";
+    private readonly HashSet<string> _alertedEvents = new(StringComparer.OrdinalIgnoreCase);
+    private bool _updateNotified;
     private EventWaitHandle? _expandSignal;
     private Thread? _signalThread;
     private volatile bool _signalRunning = true;
@@ -119,6 +127,52 @@ public partial class App : Application
         };
         _weatherTick.Start();
         if (Settings.ShowWeather) _ = RefreshWeatherAsync();
+
+        _lyrics = new LyricsService();
+        _lyrics.Changed += () => Dispatcher.InvokeAsync(() => _island?.RefreshLyrics());
+        _media.MediaChanged += OnMediaChangedForLyrics;
+
+        _calendar = new CalendarService();
+        _calendar.Changed += () => Dispatcher.InvokeAsync(() =>
+        {
+            _island?.RefreshCalendarCard();
+            _island?.RefreshCompact();
+            AlertUpcomingEvents();
+        });
+        _calendarTick = new DispatcherTimer { Interval = TimeSpan.FromMinutes(1) };
+        _calendarTick.Tick += async (_, _) =>
+        {
+            if (Settings.ShowCalendar) await RefreshCalendarAsync();
+            AlertUpcomingEvents();
+        };
+        _calendarTick.Start();
+        if (Settings.ShowCalendar) _ = RefreshCalendarAsync();
+
+        _updates = new UpdateChecker();
+        _updates.UpdateAvailable += (version, url) => Dispatcher.InvokeAsync(() =>
+        {
+            if (_updateNotified) return;
+            _updateNotified = true;
+            var item = NotificationItem.Internal($"Notchy Reimagined {version} is available",
+                "Click to open the release page.");
+            item = new NotificationItem
+            {
+                AppId = item.AppId, AppName = item.AppName, Title = item.Title, Body = item.Body,
+                Time = item.Time,
+            };
+            AddToHistory(item);
+            if (!Settings.NotifyQuiet)
+            {
+                if (Settings.PlaySound) Native.PlayNotificationSound(Settings.SoundFile);
+                _island?.ShowNotification(item);
+                _island?.SetPendingOpenUrl(url);
+            }
+        });
+        if (Settings.CheckUpdates) _ = CheckForUpdatesAsync();
+
+        _hotkeys = new GlobalHotkeys();
+        _hotkeys.Pressed += OnHotkeyPressed;
+        _hotkeys.Apply(Settings);
 
         _monitor = new SystemMonitor(Dispatcher);
         _monitor.Changed += _ => _island.RefreshCompact();
@@ -211,6 +265,107 @@ public partial class App : Application
         await _weather.RefreshAsync(Settings);
     }
 
+    private async Task RefreshCalendarAsync(bool force = false)
+    {
+        if (_calendar == null) return;
+        await _calendar.RefreshAsync(Settings, force);
+    }
+
+    private async Task CheckForUpdatesAsync()
+    {
+        if (_updates == null) return;
+        string version = typeof(App).Assembly.GetName().Version?.ToString() ?? "1.0.0";
+        await _updates.CheckAsync(version);
+    }
+
+    /// <summary>Manual update check from the tray (always notifies when a newer release exists).</summary>
+    public async Task CheckForUpdatesManualAsync()
+    {
+        _updateNotified = false;
+        await CheckForUpdatesAsync();
+        if (!_updateNotified)
+        {
+            var item = NotificationItem.Internal("Notchy Reimagined", "You're up to date.");
+            AddToHistory(item);
+            _island?.ShowNotification(item);
+        }
+    }
+
+    private void OnMediaChangedForLyrics()
+    {
+        if (_media == null || _lyrics == null) return;
+        if (!Settings.ShowLyrics || string.IsNullOrWhiteSpace(_media.Title))
+        {
+            _island?.RefreshLyrics();
+            return;
+        }
+        string key = LyricsService.KeyFor(_media.Title, _media.Artist, _media.Duration);
+        if (key == _lyricsForKey) return;
+        _lyricsForKey = key;
+        string title = _media.Title, artist = _media.Artist, album = _media.Album;
+        var duration = _media.Duration;
+        _ = _lyrics.EnsureAsync(title, artist, album, duration);
+    }
+
+    /// <summary>Alerts once for each event starting within the next 15 minutes.</summary>
+    private void AlertUpcomingEvents()
+    {
+        if (_calendar == null || !Settings.ShowCalendar) return;
+        var now = DateTimeOffset.Now;
+        // Forget alerts for events that have passed, so the set stays small.
+        _alertedEvents.RemoveWhere(k => !k.Contains("|", StringComparison.Ordinal) ||
+            !long.TryParse(k.Split('|')[^1], out long ts) || DateTimeOffset.FromUnixTimeSeconds(ts) < now.AddMinutes(-5));
+
+        foreach (var e in _calendar.Upcoming)
+        {
+            if (e.AllDay) continue;
+            var inSpan = e.Start - now;
+            if (inSpan < TimeSpan.Zero || inSpan > TimeSpan.FromMinutes(15)) continue;
+            string key = $"{e.Uid}|{e.Start.ToUnixTimeSeconds()}";
+            if (!_alertedEvents.Add(key)) continue;
+
+            string when = inSpan.TotalMinutes < 1 ? "starting now" : $"in {(int)inSpan.TotalMinutes} min";
+            string body = string.IsNullOrEmpty(e.Location) ? when : $"{when} · {e.Location}";
+            var item = NotificationItem.Internal(e.Title, body);
+            AddToHistory(item);
+            if (Settings.NotifyQuiet) continue;
+            if (Settings.PlaySound) Native.PlayNotificationSound(Settings.SoundFile);
+            _island?.ShowNotification(item);
+        }
+    }
+
+    private void OnHotkeyPressed(HotkeyAction action)
+    {
+        switch (action)
+        {
+            case HotkeyAction.ToggleIsland:
+                ToggleIsland();
+                break;
+            case HotkeyAction.PlayPause:
+                _ = _media?.TogglePlayPauseAsync();
+                break;
+            case HotkeyAction.Next:
+                _ = _media?.NextAsync();
+                break;
+            case HotkeyAction.Previous:
+                _ = _media?.PreviousAsync();
+                break;
+            case HotkeyAction.Screenshot:
+                TakeScreenshot();
+                break;
+        }
+    }
+
+    /// <summary>Copies a screenshot of the primary monitor to the clipboard and peeks it.</summary>
+    public void TakeScreenshot()
+    {
+        if (!Native.CaptureScreenToClipboard()) return;
+        var item = NotificationItem.Internal("Screenshot copied", "The screen is on your clipboard.");
+        AddToHistory(item);
+        if (Settings.NotifyQuiet) return;
+        _island?.ShowNotification(item);
+    }
+
     /// <summary>Do Not Disturb is on when the user enabled it, or while focusing (if that option is on).</summary>
     private void SyncQuietMode()
     {
@@ -239,6 +394,8 @@ public partial class App : Application
     public FocusTimer? Focus => _focus;
     public ClipboardHistory? Clipboard => _clipboard;
     public WeatherService? Weather => _weather;
+    public LyricsService? Lyrics => _lyrics;
+    public CalendarService? Calendar => _calendar;
 
     /// <summary>One-line clipboard preview. Pure — unit tested.</summary>
     public static string Preview(string text)
@@ -308,6 +465,11 @@ public partial class App : Application
         SyncQuietMode();
         _island?.RefreshFocusCard();
         if (Settings.ShowWeather) _ = RefreshWeatherAsync();
+        if (Settings.ShowCalendar) _ = RefreshCalendarAsync(force: true);
+        _hotkeys?.Apply(Settings);
+        _lyricsForKey = ""; // re-evaluate lyrics on the next track change
+        _island?.RefreshLyrics();
+        _island?.RefreshCalendarCard();
         _island?.RefreshCompact();
     }
 
@@ -319,6 +481,8 @@ public partial class App : Application
         _monitor?.Stop();
         _focusTick?.Stop();
         _weatherTick?.Stop();
+        _calendarTick?.Stop();
+        _hotkeys?.Dispose();
         QuietMode.OnAppExit();
         _tray?.Dispose();
         _island?.Close();

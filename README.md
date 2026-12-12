@@ -67,13 +67,21 @@ Screenshots will be added after the first Windows smoke test. The interface cons
 - Master volume and mute state (Core Audio), with a volume setter.
 - Network availability, CPU/RAM usage, and clock.
 - Clipboard text copies peek into the island (toggleable), with a persistent text history — click an item to re-copy it, or pause/clear it.
-- Volume changes peek as a transient volume card (icon, bar, percentage), yielding to an active notification preview.
+- Volume changes peek as a transient volume card — drag its slider to change the volume; it yields to an active notification preview.
 - Low-battery, charging, and full-charge alerts fire once on threshold crossings.
 
 ### Weather & focus
 
 - **Weather** via [Open-Meteo](https://open-meteo.com/) (no API key): current temperature and sky, feels-like, today's hi/lo, next-hours strip, and a 3-day mini-forecast. Uses a manual city/latitude/longitude from Settings, or Windows location when **Auto location** is enabled. The compact face shows the temperature when idle.
 - **Focus (Pomodoro) timer:** focus/break sessions with a countdown in the compact face, progress bar, and Start/Pause, Reset, and Skip controls. Optionally enables Windows quiet mode while focusing.
+
+### Lyrics, calendar, hotkeys & updates
+
+- **Synced lyrics:** the media card shows the current LRCLIB lyric line (previous line dimmed), fetched by track/artist/duration and cached.
+- **Calendar:** add public ICS feed URLs in Settings to see the next events on the island, with a 15-minute heads-up alert. Recurring events (RRULE) are expanded.
+- **Global hotkeys:** toggle the island, play/pause, next/previous, and screenshot — all configurable in Settings (e.g. `Ctrl+Alt+N`).
+- **Screenshot:** the hotkey (or tray menu) copies the primary monitor to the clipboard.
+- **Updates:** checks GitHub releases on startup (and on demand from the tray); clicking the notification opens the release page.
 
 ### Quiet mode (Do Not Disturb)
 
@@ -163,7 +171,7 @@ Settings are grouped in the Settings window:
 
 - **Appearance** — island width/height, corner radius, opacity, top offset, animation style/duration, position, primary-monitor-only, hide-on-fullscreen.
 - **Behaviour** — auto-collapse delay, notification preview duration, start with Windows, keep running in tray.
-- **Features** — media card, battery, clock, clipboard peek, notification sound, weather, focus timer, clipboard history, battery alerts, volume peek, do-not-disturb.
+- **Features** — media card, battery, clock, clipboard peek, notification sound, weather, focus timer, clipboard history, battery alerts, volume peek, do-not-disturb, lyrics, calendar, global hotkeys, updates, screenshot.
 - **Notifications** — handling mode (delayed / immediate / keep), clear centre on start, poll interval, ignored apps (one per line).
 - **History** — notifications seen during this session; can be cleared.
 
@@ -261,7 +269,7 @@ NotchyReimagined/
 dotnet test NotchyReimagined.slnx --configuration Release
 ```
 
-Unit tests cover the pure logic: settings clamping, notification title/preview cleaning, grouping and time labels, HSV colour conversion, friendly app names, WMO weather-code mapping, focus-timer ticking (fake clock), clipboard classification/dedupe, and battery/volume alert helpers. Windows-only behaviour (notification listener, GSMTC, tray, fullscreen detection, weather fetch, quiet mode) requires a manual smoke test on Windows — see the checklist in `TODO.md`.
+Unit tests cover the pure logic: settings clamping, notification title/preview cleaning, grouping and time labels, HSV colour conversion, friendly app names, WMO weather-code mapping, focus-timer ticking (fake clock) and persistent stats/streaks, clipboard classification/dedupe, battery/volume alert helpers, LRC lyric parsing, ICS parsing/recurrence expansion, version comparison, and hotkey parsing. Windows-only behaviour (notification listener, GSMTC, tray, fullscreen detection, weather/lyrics/calendar/update fetches, quiet mode, global hotkeys) requires a manual smoke test on Windows — see the checklist in `TODO.md`.
 
 ### CI
 
