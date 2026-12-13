@@ -24,3 +24,8 @@
 - Milestone 10 services: `LyricsService` (LRCLIB synced lyrics + `LrcParser`), `CalendarService` + `IcsParser` (public ICS feeds, RRULE expansion), `UpdateChecker` (GitHub releases), `GlobalHotkeys` (`RegisterHotKey` via hidden `HwndSource`, combos parsed by pure `HotkeyParser`). Focus stats persist to `focus-stats.json`. Screenshot via `Native.CaptureScreenToClipboard()`.
 - `research/` holds reference Notchy implementations and is git-ignored — never commit it.
 - This sandbox is Alpine Linux aarch64 with no `dotnet`/`git`; installing the .NET 10 SDK there was OOM-killed (~2.3 GB free RAM), so compile verification must happen on Windows/CI.
+
+## PiPPy brand assets (`assets/svg/`, `assets/png/`)
+- Regenerate all with `python3 scripts/make_svg_assets.py` (traces wordmarks with potrace, exports 1024px transparent PNGs via cairosvg). Sources: `/tmp/pippy2/PiPPy/*.png` screenshots + references in `website/assets/pippy/`.
+- Reference variants differ — don't mix them up: **tile** (`icon-tile.png`) is a dark `#111317` rounded square (r230) with capsule + star knocked out as transparent holes (stencil); **lockups** (`lockup-dark.png`, `lockup-dark-pill.png`) use a white pill with transparent capsule hole + blue sparkle star (`#4F76F2` / `#577CF5`); **standalone icon** + **wordmark** (`wordmark-180410.png`) use the dark pill `#101216` with white capsule + pale sparkle `#D5DBE9`.
+- Star is a 4-point sparkle (`sparkle_path()`, waist 0.07), not a teardrop/blob.
