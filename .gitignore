@@ -19,3 +19,6 @@ packages/
 # Local research downloads and extracted reference projects — never commit these
 research/
 uploads/
+
+# for now
+assets/

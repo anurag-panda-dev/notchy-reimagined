@@ -1,0 +1,363 @@
+<Window x:Class="PiPPy.IslandWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:PiPPy"
+        Title="PiPPy"
+        WindowStyle="None"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        Topmost="True"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Width="340" Height="44"
+        FontFamily="Segoe UI Variable Text, Segoe UI"
+        TextOptions.TextFormattingMode="Display">
+
+    <Window.Resources>
+        <local:BoolToVisibilityConverter x:Key="BoolToVis" />
+        <!-- ============ brushes ============ -->
+        <SolidColorBrush x:Key="IslandBg" Color="#E6121214" />
+        <SolidColorBrush x:Key="CardBg" Color="#1FFFFFFF" />
+        <SolidColorBrush x:Key="CardStroke" Color="#14FFFFFF" />
+        <SolidColorBrush x:Key="TextPrimary" Color="#F5F5F7" />
+        <SolidColorBrush x:Key="TextSecondary" Color="#9A9AA3" />
+        <SolidColorBrush x:Key="TextTertiary" Color="#6E6E78" />
+        <SolidColorBrush x:Key="AccentBrush" Color="#0A84FF" />
+
+        <!-- ============ templates ============ -->
+        <ControlTemplate x:Key="RoundButton" TargetType="Button">
+            <Border x:Name="Bd" CornerRadius="16" Background="{TemplateBinding Background}">
+                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+            <ControlTemplate.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter TargetName="Bd" Property="Background" Value="#26FFFFFF" />
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter TargetName="Bd" Property="Background" Value="#33FFFFFF" />
+                </Trigger>
+            </ControlTemplate.Triggers>
+        </ControlTemplate>
+
+        <Style x:Key="IconButton" TargetType="Button">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="#F5F5F7" />
+            <Setter Property="FontFamily" Value="Segoe Fluent Icons, Segoe MDL2 Assets" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Width" Value="32" />
+            <Setter Property="Height" Value="32" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template" Value="{StaticResource RoundButton}" />
+        </Style>
+
+        <Style x:Key="PillButton" TargetType="Button">
+            <Setter Property="Background" Value="#1FFFFFFF" />
+            <Setter Property="Foreground" Value="#F5F5F7" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Padding" Value="10,4" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template" Value="{StaticResource RoundButton}" />
+        </Style>
+
+        <!-- ============ notification card ============ -->
+        <DataTemplate x:Key="NotificationCardTemplate">
+            <Border CornerRadius="18" Background="{StaticResource CardBg}"
+                    BorderBrush="{StaticResource CardStroke}" BorderThickness="1"
+                    Padding="12,10" Margin="0,0,0,8">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <!-- app tile / avatar -->
+                    <Grid Grid.Column="0" Width="36" Height="36" Margin="0,0,10,0">
+                        <Border CornerRadius="10" Background="{Binding AvatarBrush}"
+                                Visibility="{Binding ShowAppTile, Converter={StaticResource BoolToVis}}" />
+                        <TextBlock Text="{Binding Initial}" Foreground="White" FontSize="15" FontWeight="SemiBold"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center"
+                                   Visibility="{Binding ShowAppTile, Converter={StaticResource BoolToVis}}" />
+                        <Border CornerRadius="10" ClipToBounds="True"
+                                Visibility="{Binding Latest.HasAvatar, Converter={StaticResource BoolToVis}}">
+                            <Image Source="{Binding Latest.Avatar}" Stretch="UniformToFill" />
+                        </Border>
+                        <Border CornerRadius="10" ClipToBounds="True"
+                                Visibility="{Binding HasIcon, Converter={StaticResource BoolToVis}}">
+                            <Image Source="{Binding Icon}" Stretch="UniformToFill" />
+                        </Border>
+                    </Grid>
+
+                    <!-- text -->
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="{Binding AppName}" FontSize="11" FontWeight="SemiBold"
+                                       Foreground="{StaticResource TextSecondary}" TextTrimming="CharacterEllipsis" />
+                            <TextBlock Grid.Column="1" Text="{Binding TimeText}" FontSize="11"
+                                       Foreground="{StaticResource TextTertiary}" Margin="8,0,0,0" />
+                        </Grid>
+                        <TextBlock Text="{Binding Latest.Title}" FontSize="14" FontWeight="SemiBold"
+                                   Foreground="{StaticResource TextPrimary}" TextTrimming="CharacterEllipsis" />
+                        <TextBlock Text="{Binding Latest.Body}" FontSize="12.5"
+                                   Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap"
+                                   MaxHeight="{Binding BodyMaxHeight}" TextTrimming="CharacterEllipsis"
+                                   Visibility="{Binding Latest.HasBody, Converter={StaticResource BoolToVis}}" />
+                        <TextBlock Text="{Binding MoreText}" FontSize="11"
+                                   Foreground="{StaticResource TextTertiary}" Margin="0,2,0,0"
+                                   Visibility="{Binding ShowMore, Converter={StaticResource BoolToVis}}" />
+                    </StackPanel>
+
+                    <!-- count badge + dismiss -->
+                    <StackPanel Grid.Column="2" VerticalAlignment="Top">
+                        <Border CornerRadius="9" Background="#2A2A2E" MinWidth="18" Height="18"
+                                Padding="5,0" HorizontalAlignment="Right"
+                                Visibility="{Binding ShowCount, Converter={StaticResource BoolToVis}}">
+                            <TextBlock Text="{Binding CountText}" FontSize="10.5" FontWeight="SemiBold"
+                                       Foreground="#F5F5F7" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <Button x:Name="DismissButton" Content="&#xE711;" Width="20" Height="20" Margin="0,4,0,0"
+                                HorizontalAlignment="Right" FontSize="9" Padding="0"
+                                Background="Transparent" Foreground="{StaticResource TextTertiary}"
+                                Cursor="Hand" ToolTip="Dismiss"
+                                Click="OnDismissClick" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </DataTemplate>
+    </Window.Resources>
+
+    <!-- ============ root ============ -->
+    <Grid x:Name="Root">
+        <!-- soft shadow -->
+        <Border x:Name="Shadow" CornerRadius="26" Background="Black" Opacity="0.35" Margin="0,4,0,-4" />
+
+        <!-- the pill -->
+        <Border x:Name="Pill" CornerRadius="22" Background="{StaticResource IslandBg}"
+                BorderBrush="{StaticResource CardStroke}" BorderThickness="1">
+            <Grid Margin="14,6">
+                <!-- compact face -->
+                <Grid x:Name="CompactFace">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Image x:Name="CompactArt" Width="28" Height="28" Stretch="UniformToFill"
+                               Visibility="Collapsed">
+                            <Image.Clip>
+                                <RectangleGeometry RadiusX="8" RadiusY="8" Rect="0,0,28,28" />
+                            </Image.Clip>
+                        </Image>
+                        <TextBlock x:Name="CompactIcon" Text="&#xE7F4;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
+                                   FontSize="16" Foreground="{StaticResource TextPrimary}" VerticalAlignment="Center"
+                                   Visibility="Collapsed" />
+                        <TextBlock x:Name="CompactTitle" FontSize="13" FontWeight="SemiBold"
+                                   Foreground="{StaticResource TextPrimary}" VerticalAlignment="Center"
+                                   TextTrimming="CharacterEllipsis" MaxWidth="190" />
+                    </StackPanel>
+
+                    <TextBlock x:Name="CompactRight" Grid.Column="2" FontSize="12.5"
+                               Foreground="{StaticResource TextSecondary}" VerticalAlignment="Center"
+                               TextTrimming="CharacterEllipsis" />
+                </Grid>
+
+                <!-- expanded face -->
+                <Grid x:Name="ExpandedFace" Visibility="Collapsed">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <!-- volume peek -->
+                    <Border x:Name="VolumeCard" Grid.Row="0" CornerRadius="18" Background="{StaticResource CardBg}"
+                            BorderBrush="{StaticResource CardStroke}" BorderThickness="1" Padding="12,10"
+                            Margin="0,0,0,8" Visibility="Collapsed">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock x:Name="VolumeIcon" Grid.Column="0" Text="&#xE74C;"
+                                       FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="17"
+                                       Foreground="{StaticResource TextPrimary}" VerticalAlignment="Center" Margin="0,0,10,0" />
+                            <Slider x:Name="VolumeBar" Grid.Column="1" Minimum="0" Maximum="100" Value="50"
+                                    VerticalAlignment="Center" ToolTip="Drag to change volume" />
+                            <TextBlock x:Name="VolumeText" Grid.Column="2" FontSize="12.5" FontWeight="SemiBold"
+                                       Foreground="{StaticResource TextPrimary}" VerticalAlignment="Center" Margin="10,0,0,0" />
+                        </Grid>
+                    </Border>
+
+                    <!-- notifications -->
+                    <StackPanel x:Name="NotificationsHost" Grid.Row="1" />
+
+                    <!-- focus timer -->
+                    <Border x:Name="FocusCard" Grid.Row="2" CornerRadius="18" Background="{StaticResource CardBg}"
+                            BorderBrush="{StaticResource CardStroke}" BorderThickness="1" Padding="12,10"
+                            Margin="0,0,0,8" Visibility="Collapsed">
+                        <StackPanel>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock x:Name="FocusModeText" Grid.Column="0" Text="Focus" FontSize="13"
+                                           FontWeight="SemiBold" Foreground="{StaticResource TextPrimary}"
+                                           VerticalAlignment="Center" />
+                                <TextBlock x:Name="FocusTimeText" Grid.Column="1" Text="25:00" FontSize="17"
+                                           FontWeight="SemiBold" Foreground="{StaticResource TextPrimary}"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Button x:Name="FocusToggleButton" Style="{StaticResource IconButton}"
+                                            Content="&#xE768;" ToolTip="Start/Pause" />
+                                    <Button x:Name="FocusResetButton" Style="{StaticResource IconButton}"
+                                            Content="&#xE72C;" ToolTip="Reset" />
+                                    <Button x:Name="FocusSkipButton" Style="{StaticResource IconButton}"
+                                            Content="&#xE893;" ToolTip="Skip to break/focus" />
+                                </StackPanel>
+                            </Grid>
+                            <ProgressBar x:Name="FocusBar" Minimum="0" Maximum="100" Value="0" Height="5"
+                                         Margin="0,8,0,0" Foreground="{StaticResource AccentBrush}"
+                                         Background="#33FFFFFF" BorderThickness="0" />
+                            <TextBlock x:Name="FocusDoneText" FontSize="11" Foreground="{StaticResource TextTertiary}"
+                                       Margin="0,4,0,0" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- weather -->
+                    <Border x:Name="WeatherCard" Grid.Row="3" CornerRadius="18" Background="{StaticResource CardBg}"
+                            BorderBrush="{StaticResource CardStroke}" BorderThickness="1" Padding="12,10"
+                            Margin="0,0,0,8" Visibility="Collapsed">
+                        <StackPanel>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock x:Name="WeatherGlyph" Grid.Column="0" Text="☀" FontSize="30"
+                                           Foreground="{StaticResource TextPrimary}" VerticalAlignment="Center" Margin="0,0,10,0" />
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                    <TextBlock x:Name="WeatherTemp" Text="--°" FontSize="19" FontWeight="SemiBold"
+                                               Foreground="{StaticResource TextPrimary}" />
+                                    <TextBlock x:Name="WeatherDetail" FontSize="12"
+                                               Foreground="{StaticResource TextSecondary}" TextTrimming="CharacterEllipsis" />
+                                </StackPanel>
+                                <TextBlock x:Name="WeatherCity" Grid.Column="2" FontSize="12" FontWeight="SemiBold"
+                                           Foreground="{StaticResource TextSecondary}" VerticalAlignment="Center"
+                                           TextTrimming="CharacterEllipsis" MaxWidth="130" />
+                            </Grid>
+                            <StackPanel x:Name="WeatherHours" Orientation="Horizontal" Margin="0,8,0,0" />
+                            <StackPanel x:Name="WeatherDays" Margin="0,6,0,0" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- clipboard history -->
+                    <Border x:Name="ClipboardCard" Grid.Row="4" CornerRadius="18" Background="{StaticResource CardBg}"
+                            BorderBrush="{StaticResource CardStroke}" BorderThickness="1" Padding="12,10"
+                            Margin="0,0,0,8" Visibility="Collapsed">
+                        <StackPanel>
+                            <Grid Margin="0,0,0,6">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="Clipboard" FontSize="13" FontWeight="SemiBold"
+                                           Foreground="{StaticResource TextPrimary}" VerticalAlignment="Center" />
+                                <Button x:Name="ClipboardClearButton" Grid.Column="1" Content="Clear" FontSize="11"
+                                        Style="{StaticResource PillButton}" Margin="0,0,6,0" ToolTip="Clear clipboard history" />
+                                <Button x:Name="ClipboardPauseButton" Grid.Column="2" Content="Pause" FontSize="11"
+                                        Style="{StaticResource PillButton}" ToolTip="Pause/resume keeping copies" />
+                            </Grid>
+                            <StackPanel x:Name="ClipboardHost" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- calendar -->
+                    <Border x:Name="CalendarCard" Grid.Row="5" CornerRadius="18" Background="{StaticResource CardBg}"
+                            BorderBrush="{StaticResource CardStroke}" BorderThickness="1" Padding="12,10"
+                            Margin="0,0,0,8" Visibility="Collapsed">
+                        <StackPanel>
+                            <TextBlock Text="Calendar" FontSize="13" FontWeight="SemiBold"
+                                       Foreground="{StaticResource TextPrimary}" Margin="0,0,0,6" />
+                            <StackPanel x:Name="CalendarHost" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- media player -->
+                    <Border x:Name="MediaCard" Grid.Row="6" CornerRadius="18" Background="{StaticResource CardBg}"
+                            BorderBrush="{StaticResource CardStroke}" BorderThickness="1" Padding="12,10">
+                        <StackPanel>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+
+                                <Border Grid.Column="0" Width="52" Height="52" CornerRadius="10" ClipToBounds="True"
+                                        Background="#2A2A2E" Margin="0,0,10,0">
+                                    <Grid>
+                                        <TextBlock x:Name="MediaArtFallback" Text="&#xE8D6;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
+                                                   FontSize="22" Foreground="{StaticResource TextSecondary}"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                        <Image x:Name="MediaArt" Stretch="UniformToFill" />
+                                    </Grid>
+                                </Border>
+
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                    <TextBlock x:Name="MediaTitle" FontSize="14" FontWeight="SemiBold"
+                                               Foreground="{StaticResource TextPrimary}" TextTrimming="CharacterEllipsis" />
+                                    <TextBlock x:Name="MediaArtist" FontSize="12"
+                                               Foreground="{StaticResource TextSecondary}" TextTrimming="CharacterEllipsis" />
+                                    <TextBlock x:Name="MediaSource" FontSize="11"
+                                               Foreground="{StaticResource TextTertiary}" TextTrimming="CharacterEllipsis" />
+                                    <TextBlock x:Name="MediaLyricsPrev" FontSize="11.5"
+                                               Foreground="{StaticResource TextTertiary}" TextTrimming="CharacterEllipsis"
+                                               Visibility="Collapsed" Margin="0,3,0,0" />
+                                    <TextBlock x:Name="MediaLyrics" FontSize="12.5" FontWeight="SemiBold"
+                                               Foreground="{StaticResource TextPrimary}" TextTrimming="CharacterEllipsis"
+                                               Visibility="Collapsed" Margin="0,1,0,0" />
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Button x:Name="PrevButton" Style="{StaticResource IconButton}" Content="&#xE892;" ToolTip="Previous" />
+                                    <Button x:Name="PlayPauseButton" Style="{StaticResource IconButton}" Content="&#xE768;" ToolTip="Play/Pause" />
+                                    <Button x:Name="NextButton" Style="{StaticResource IconButton}" Content="&#xE893;" ToolTip="Next" />
+                                </StackPanel>
+                            </Grid>
+
+                            <!-- progress -->
+                            <Grid Margin="0,8,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock x:Name="MediaPosition" Grid.Column="0" FontSize="11"
+                                           Foreground="{StaticResource TextTertiary}" VerticalAlignment="Center" />
+                                <Slider x:Name="MediaSeek" Grid.Column="1" Margin="8,0" Minimum="0" Maximum="1"
+                                        VerticalAlignment="Center" />
+                                <TextBlock x:Name="MediaDuration" Grid.Column="2" FontSize="11"
+                                           Foreground="{StaticResource TextTertiary}" VerticalAlignment="Center" />
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

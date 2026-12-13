@@ -1,6 +1,6 @@
-# Notchy Reimagined - Feature Roadmap
+# PiPPy - Feature Roadmap
 
-## Features Currently Implemented in src/NotchyReimagined.App (v1.0.0)
+## Features Currently Implemented in src/PiPPy.App (v1.0.0)
 
 ### Dynamic Island Core
 - ✅ Pill-shaped, borderless, no-activate topmost window
@@ -51,7 +51,7 @@
 - ✅ Network connectivity status
 - ✅ CPU and RAM utilization (performance counters)
 - ✅ Clipboard text watcher with peek into the island (toggleable)
-- ✅ Clipboard history: text-only JSON persistence in `%AppData%\NotchyReimagined\clipboard.json`
+- ✅ Clipboard history: text-only JSON persistence in `%AppData%\PiPPy\clipboard.json`
 - ✅ Re-copy: moves item to front instead of duplicating
 - ✅ Pause/clear clipboard history
 - ✅ Low-battery and charging alerts (transition-only, no repeats)
@@ -71,10 +71,10 @@
 - ✅ Tray icon with context menu (dark-styled WinForms)
 - ✅ Start with Windows registration (HKCU Run key)
 - ✅ System tray integration
-- ✅ Settings persistence as JSON in `%AppData%\NotchyReimagined\settings.json` (live apply)
+- ✅ Settings persistence as JSON in `%AppData%\PiPPy\settings.json` (live apply)
 - ✅ Single-instance behavior (second launch expands existing island)
 - ✅ Graceful shutdown (tray Exit, settings save, watcher stop)
-- ✅ File logging with rotation (`notchy.log`)
+- ✅ File logging with rotation (`pippy.log`)
 - ✅ Live settings updates (no restart required for most changes)
 
 ### Application Management
@@ -131,7 +131,7 @@ The research implementations (Svelte/Tauri hybrid) include these feature areas, 
 - Tauri Rust backend for system integrations (notifications, tray, clipboard)
 - Svelte pages for each island face (Island.svelte, Player.svelte, ClockPage.svelte, etc.)
 - Different architecture: web frontend + Rust system services vs WPF + .NET
-- Reference implementations study original Notchy behaviour for verification
+- Reference implementations study original PiPPy behaviour for verification
 - Not directly reusable in the .NET WPF project but inform feature completeness
 
 ## Features Missing / Not Yet Implemented

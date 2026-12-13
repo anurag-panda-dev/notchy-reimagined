@@ -1,4 +1,4 @@
-# Notchy Reimagined - Architecture Documentation
+# PiPPy - Architecture Documentation
 
 ## 1. High-Level Overview
 The application follows a modular MVVM architecture with clear separation of concerns:
@@ -10,7 +10,7 @@ The application follows a modular MVVM architecture with clear separation of con
 ## 2. Project Structure
 
 ```
-NotchyReimagined/
+PiPPy/
 │
 ├── src/
 │   ├── App/

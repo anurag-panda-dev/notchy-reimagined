@@ -1,4 +1,4 @@
-# Notchy Reimagined - Feature Matrix
+# PiPPy - Feature Matrix
 
 ## Legend
 - ✅ Implemented

@@ -1,7 +1,7 @@
-# Notchy Reimagined - Reverse Engineering Report
+# PiPPy - Reverse Engineering Report
 
 ## 1. Project Overview
-Notchy is a Windows Dynamic Island application that provides a pill-shaped interface at the top of the screen displaying system information, notifications, and media controls. The original Notchy was developed as a C#/.NET application with multiple implementations available in different technologies.
+PiPPy is a Windows Dynamic Island application that provides a pill-shaped interface at the top of the screen displaying system information, notifications, and media controls. The original reference implementations were developed as C#/.NET applications with multiple implementations available in different technologies.
 
 ## 2. Feature Inventory & Reverse Engineering Findings
 
@@ -150,4 +150,4 @@ Notchy is a Windows Dynamic Island application that provides a pill-shaped inter
 - Full-screen application compatibility needs verification
 
 ## 7. Verification Status
-All features listed above have been observed in at least one of the three implementations. The jeansf/NotchyWin C# WPF implementation provides the most comprehensive feature set and serves as the primary reference for our reconstruction.
+All features listed above have been observed in at least one of the three reference implementations. The jeansf/NotchyWin C# WPF implementation provides the most comprehensive feature set and serves as the primary reference for our reconstruction.

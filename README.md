@@ -1,6 +1,6 @@
-# Notchy Reimagined
-
 <div align="center">
+
+<img src="pippy-wordmark-wide.png" alt="PiPPy — Your Desktop, Alive." width="440">
 
 **A native Windows Dynamic Island for Windows 10 & 11**
 
@@ -94,7 +94,7 @@ Screenshots will be added after the first Windows smoke test. The interface cons
 - Left-click the tray icon to toggle the island; double-click to open Settings.
 - Optional **Start with Windows** registration (per-user, no admin rights needed).
 - Single-instance: launching again expands the existing island instead of opening a second copy.
-- Settings persist as JSON in `%AppData%\NotchyReimagined\settings.json` and apply live.
+- Settings persist as JSON in `%AppData%\PiPPy\settings.json` and apply live.
 - File logging with rotation for diagnostics.
 
 ---
@@ -105,9 +105,9 @@ Screenshots will be added after the first Windows smoke test. The interface cons
 
 1. Push this repository to GitHub and open the **Actions** tab.
 2. Open the latest successful **Build and Test** run on the `main` branch.
-3. Download the **`NotchyReimagined-win-x64`** artifact.
-4. Extract the ZIP anywhere (for example, `%LOCALAPPDATA%\Programs\NotchyReimagined`).
-5. Run **`NotchyReimagined.exe`**.
+3. Download the **`PiPPy-win-x64`** artifact.
+4. Extract the ZIP anywhere (for example, `%LOCALAPPDATA%\Programs\PiPPy`).
+5. Run **`PiPPy.exe`**.
 6. When Windows asks for notification access, click **Allow**. This lets the island read the notification centre.
 7. Look at the top of your screen — the pill is your island. Click it to expand.
 
@@ -122,26 +122,26 @@ Prerequisites:
 - Git.
 
 ```powershell
-git clone https://github.com/anurag-panda-dev/notchy-reimagined.git
-cd notchy-reimagined
+git clone https://github.com/anurag-panda-dev/pippy.git
+cd pippy
 
-dotnet restore NotchyReimagined.slnx
-dotnet build NotchyReimagined.slnx --configuration Release
-dotnet test NotchyReimagined.slnx --configuration Release
+dotnet restore PiPPy.slnx
+dotnet build PiPPy.slnx --configuration Release
+dotnet test PiPPy.slnx --configuration Release
 
-dotnet run --project src/NotchyReimagined.App/NotchyReimagined.App.csproj
+dotnet run --project src/PiPPy.App/PiPPy.App.csproj
 ```
 
 To produce the same self-contained executable CI publishes:
 
 ```powershell
-dotnet publish src/NotchyReimagined.App/NotchyReimagined.App.csproj `
+dotnet publish src/PiPPy.App/PiPPy.App.csproj `
   --configuration Release --runtime win-x64 --self-contained true `
   -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true `
   --output artifacts/publish
 ```
 
-Then run `artifacts\publish\NotchyReimagined.exe`.
+Then run `artifacts\publish\PiPPy.exe`.
 
 ### First launch checklist
 
@@ -175,14 +175,14 @@ Settings are grouped in the Settings window:
 - **Notifications** — handling mode (delayed / immediate / keep), clear centre on start, poll interval, ignored apps (one per line).
 - **History** — notifications seen during this session; can be cleared.
 
-All settings save to `%AppData%\NotchyReimagined\settings.json` and take effect immediately — no restart required for most changes.
+All settings save to `%AppData%\PiPPy\settings.json` and take effect immediately — no restart required for most changes.
 
 ### Uninstall
 
 1. Right-click the tray icon → **Exit**.
 2. Disable **Start with Windows** first if it was enabled (Settings or tray menu), so the Run-key entry is removed cleanly.
-3. Delete the folder containing `NotchyReimagined.exe`.
-4. Optional: delete `%AppData%\NotchyReimagined` to remove settings, logs, and cached images.
+3. Delete the folder containing `PiPPy.exe`.
+4. Optional: delete `%AppData%\PiPPy` to remove settings, logs, and cached images.
 
 ---
 
@@ -190,10 +190,10 @@ All settings save to `%AppData%\NotchyReimagined\settings.json` and take effect 
 
 ### The island shows no notifications
 
-- Confirm notification access was granted: **Settings → Privacy & security → Notifications** in Windows, and check that Notchy Reimagined is allowed.
-- Make sure the sending app is not listed under **Ignored apps** in Notchy Settings.
+- Confirm notification access was granted: **Settings → Privacy & security → Notifications** in Windows, and check that PiPPy is allowed.
+- Make sure the sending app is not listed under **Ignored apps** in PiPPy Settings.
 - Try the **Keep** handling mode temporarily to confirm notifications are arriving in the Windows centre.
-- Check `%AppData%\NotchyReimagined\notchy.log` for errors.
+- Check `%AppData%\PiPPy\pippy.log` for errors.
 
 ### Media controls do nothing
 
@@ -207,7 +207,7 @@ All settings save to `%AppData%\NotchyReimagined\settings.json` and take effect 
 
 ### Settings did not save
 
-- Settings are written to `%AppData%\NotchyReimagined\settings.json`. If the folder is not writable, the app logs the failure instead of crashing — check the log file.
+- Settings are written to `%AppData%\PiPPy\settings.json`. If the folder is not writable, the app logs the failure instead of crashing — check the log file.
 
 ### SmartScreen warning
 
@@ -218,9 +218,9 @@ All settings save to `%AppData%\NotchyReimagined\settings.json` and take effect 
 ## Project structure
 
 ```text
-NotchyReimagined/
+PiPPy/
 ├── src/
-│   └── NotchyReimagined.App/        WPF application
+│   └── PiPPy.App/        WPF application
 │       ├── IslandWindow              Dynamic Island window + animations
 │       ├── NotificationWatcher       UserNotificationListener integration
 │       ├── NotificationMedia         Notification images from wpndatabase.db
@@ -235,10 +235,10 @@ NotchyReimagined/
 │       ├── Native / Models / Log     Win32 interop, data models, logging
 │       └── Program / App             Entry point, single-instance, wiring
 ├── tests/
-│   └── NotchyReimagined.UnitTests/  xUnit tests for pure logic
+│   └── PiPPy.UnitTests/  xUnit tests for pure logic
 ├── docs/                            Research, architecture, feature matrix, build guide
 ├── .github/workflows/build.yml      Windows CI: build → test → publish artifact
-├── NotchyReimagined.slnx            Solution file
+├── PiPPy.slnx            Solution file
 └── TODO.md                          Milestone progress log
 ```
 
@@ -246,7 +246,7 @@ NotchyReimagined/
 
 ## Documentation
 
-- [`docs/REVERSE_ENGINEERING.md`](docs/REVERSE_ENGINEERING.md) — feature inventory from the public Notchy implementations, with verified vs. inferred features separated.
+- [`docs/REVERSE_ENGINEERING.md`](docs/REVERSE_ENGINEERING.md) — feature inventory from the public PiPPy implementations, with verified vs. inferred features separated.
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — system design and module responsibilities.
 - [`docs/FEATURE_MATRIX.md`](docs/FEATURE_MATRIX.md) — verified, implemented, and deferred features.
 - [`docs/BUILD_GUIDE.md`](docs/BUILD_GUIDE.md) — detailed build instructions.
@@ -266,14 +266,14 @@ NotchyReimagined/
 ### Testing
 
 ```powershell
-dotnet test NotchyReimagined.slnx --configuration Release
+dotnet test PiPPy.slnx --configuration Release
 ```
 
 Unit tests cover the pure logic: settings clamping, notification title/preview cleaning, grouping and time labels, HSV colour conversion, friendly app names, WMO weather-code mapping, focus-timer ticking (fake clock) and persistent stats/streaks, clipboard classification/dedupe, battery/volume alert helpers, LRC lyric parsing, ICS parsing/recurrence expansion, version comparison, and hotkey parsing. Windows-only behaviour (notification listener, GSMTC, tray, fullscreen detection, weather/lyrics/calendar/update fetches, quiet mode, global hotkeys) requires a manual smoke test on Windows — see the checklist in `TODO.md`.
 
 ### CI
 
-Every push to `main` runs on a `windows-latest` GitHub Actions runner: restore → build → test → publish a self-contained single-file `win-x64` artifact named `NotchyReimagined-win-x64`.
+Every push to `main` runs on a `windows-latest` GitHub Actions runner: restore → build → test → publish a self-contained single-file `win-x64` artifact named `PiPPy-win-x64`.
 
 ---
 
@@ -292,7 +292,7 @@ See [`TODO.md`](TODO.md) for the full milestone list.
 
 ## Honest limitations
 
-- This is an independent reimplementation based on publicly observable behaviour of Notchy. It does not copy original source code or assets, and it does not bypass any licensing, DRM, or security controls.
+- This is an independent reimplementation based on publicly observable behaviour of PiPPy. It does not copy original source code or assets, and it does not bypass any licensing, DRM, or security controls.
 - Temperature monitoring and screen recording were **not** verified in the original implementations and are therefore not included.
 - Notification images depend on Windows' internal `wpndatabase.db` schema; if a future Windows update changes that schema, image extraction degrades gracefully to app icons.
 - Targets `net10.0-windows10.0.19041.0` (Windows 10 version 2004 / SDK 19041 or later; Windows 11 recommended).

@@ -1,8 +1,0 @@
-<Solution>
-  <Folder Name="/src/">
-    <Project Path="src/NotchyReimagined.App/NotchyReimagined.App.csproj" />
-  </Folder>
-  <Folder Name="/tests/">
-    <Project Path="tests/NotchyReimagined.UnitTests/NotchyReimagined.UnitTests.csproj" />
-  </Folder>
-</Solution>

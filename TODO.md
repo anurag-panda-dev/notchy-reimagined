@@ -1,14 +1,14 @@
-# Notchy Reimagined — Development TODO
+# PiPPy — Development TODO
 
 ## Project Status: Milestones 1–6 implemented (source complete); awaiting first Windows CI build to verify compilation.
 
 ## Milestone 1: Project Initialization & Documentation ✅
-- [x] Research original Notchy application (3 public implementations studied)
+- [x] Research original PiPPy application (3 public implementations studied)
 - [x] Create reverse engineering report (`docs/REVERSE_ENGINEERING.md`)
 - [x] Create architecture documentation (`docs/ARCHITECTURE.md`)
 - [x] Create feature matrix (`docs/FEATURE_MATRIX.md`)
 - [x] Create build guide (`docs/BUILD_GUIDE.md`)
-- [x] Initialize solution structure (`NotchyReimagined.slnx`, `global.json`, `Directory.Build.props`)
+- [x] Initialize solution structure (`PiPPy.slnx`, `global.json`, `Directory.Build.props`)
 - [x] Configure GitHub Actions for Windows builds (`.github/workflows/build.yml`)
 - [x] Create initial project files
 
@@ -16,7 +16,7 @@
 - [x] Solution file (`.slnx`)
 - [x] Main app project (WPF, .NET 10, `net10.0-windows10.0.19041.0`)
 - [x] MVVM-style layering: Settings/Models/services + code-behind views (kept lean, no DI container)
-- [x] Settings persistence (JSON in `%AppData%\NotchyReimagined\settings.json`, atomic write)
+- [x] Settings persistence (JSON in `%AppData%\PiPPy\settings.json`, atomic write)
 - [x] File logger with rotation (`Log.cs`)
 - [x] Single-instance mutex + second-launch expand signal (`Program.cs`)
 
@@ -56,7 +56,7 @@
 - [ ] Performance check (idle CPU/RAM)
 - [ ] Integration tests (Windows-only)
 
-## Milestone 9: Features from reference Notchy ✅ (needs Windows runtime verification)
+## Milestone 9: Features from reference PiPPy ✅ (needs Windows runtime verification)
 - [x] Weather card (Open-Meteo, optional Windows location, manual city/lat/lon) + compact-face temp
 - [x] Focus (Pomodoro) timer card + compact countdown; optional quiet-while-focusing
 - [x] Clipboard history (text, dedupe/cap, JSON in %AppData%, click to re-copy, pause/clear)

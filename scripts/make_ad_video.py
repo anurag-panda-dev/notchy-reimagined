@@ -157,7 +157,7 @@ def draw_scene(t):
         s = lerp(0.55, 0.95, p)
         bob = math.sin(t * 2.2) * 6
         draw_pip(d, W//2, 300 + bob, s, 'happy', blink=1.0 if (t % 3.4) > 3.1 else 0.0)
-        text_c(d, 'Notchy Reimagined', 560, 58, pri)
+        text_c(d, 'PiPPy', 560, 58, pri)
         text_c(d, 'Free - Open source - Windows 10 & 11', 628, 26, sec, bold=False)
     return im
 
@@ -172,7 +172,7 @@ def main():
         fps = 24; dur = 11.0; n = int(fps * dur)
         for i in range(n):
             draw_scene(i / fps).save(tmp / f'frame_{i:04d}.png')
-        out = pathlib.Path('website/assets/notchy-ad.mp4')
+        out = pathlib.Path('website/assets/pippy-ad.mp4')
         subprocess.run(['ffmpeg', '-y', '-framerate', str(fps), '-i', str(tmp / 'frame_%04d.png'),
                         '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '20', str(out)], check=True)
         print('wrote', out, out.stat().st_size)

@@ -248,9 +248,9 @@ def draw_scene(t):
         bob = math.sin(t * 2.2) * 10
         paste_pip(base, W // 2, 430 + bob, int(s), 'happy')
         a = int(255 * ease_out((t - 22.8) / 0.9))
-        text_c(d, 'Notchy Reimagined', 740, 92, (245, 245, 247, a), fbold(92))
+        text_c(d, 'PiPPy', 740, 92, (245, 245, 247, a), fbold(92))
         text_c(d, 'Free - Open source - Windows 10 & 11', 852, 40, (174, 174, 178, a), freg(40))
-        text_c(d, 'github.com/anurag-panda-dev/notchy-reimagined', 916, 34, (10, 132, 255, a), fmed(34))
+        text_c(d, 'github.com/anurag-panda-dev/pippy', 916, 34, (10, 132, 255, a), fmed(34))
     return base.convert('RGB')
 
 def make_music(path):
@@ -290,7 +290,7 @@ def main():
         if i % 120 == 0:
             print('frame', i, flush=True)
     silent = pathlib.Path('/tmp/intro_silent.mp4')
-    out = ROOT / 'website/assets/notchy-intro.mp4'
+    out = ROOT / 'website/assets/pippy-intro.mp4'
     subprocess.run(['ffmpeg', '-y', '-framerate', str(FPS), '-i', str(tmp / 'frame_%04d.png'),
                     '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', '-preset', 'medium', str(silent)], check=True)
     mus = pathlib.Path('/tmp/intro_music.wav')

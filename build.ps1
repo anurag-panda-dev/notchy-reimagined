@@ -1,4 +1,4 @@
-# Notchy Reimagined — one-shot Windows build / test / publish script.
+# PiPPy — one-shot Windows build / test / publish script.
 # Run from the repo root in PowerShell:  .\build.ps1            (build + test)
 #                                         .\build.ps1 -Publish  (also produce the single-file exe)
 param(
@@ -20,23 +20,23 @@ if (-not (Get-Command dotnet -ErrorAction SilentlyContinue)) {
     throw ".NET SDK not found. Install the .NET 10 SDK from https://dotnet.microsoft.com/download/dotnet/10.0"
 }
 
-Invoke-Step 'Restore' @('restore', 'NotchyReimagined.slnx')
-Invoke-Step 'Build (Release)' @('build', 'NotchyReimagined.slnx', '--configuration', 'Release', '--no-restore')
-Invoke-Step 'Test (Release)' @('test', 'NotchyReimagined.slnx', '--configuration', 'Release', '--no-build', '--verbosity', 'normal')
+Invoke-Step 'Restore' @('restore', 'PiPPy.slnx')
+Invoke-Step 'Build (Release)' @('build', 'PiPPy.slnx', '--configuration', 'Release', '--no-restore')
+Invoke-Step 'Test (Release)' @('test', 'PiPPy.slnx', '--configuration', 'Release', '--no-build', '--verbosity', 'normal')
 
 if ($Publish) {
     Invoke-Step 'Publish (self-contained single file, win-x64)' @(
-        'publish', 'src/NotchyReimagined.App/NotchyReimagined.App.csproj',
+        'publish', 'src/PiPPy.App/PiPPy.App.csproj',
         '--configuration', 'Release', '--runtime', 'win-x64', '--self-contained', 'true',
         '-p:PublishSingleFile=true', '-p:IncludeNativeLibrariesForSelfExtract=true',
         '--output', 'artifacts/publish'
     )
-    Write-Host "`nBuilt: artifacts\publish\NotchyReimagined.exe" -ForegroundColor Green
+    Write-Host "`nBuilt: artifacts\publish\PiPPy.exe" -ForegroundColor Green
 }
 
 if ($Run) {
     Write-Host "`n==> Run" -ForegroundColor Cyan
-    & dotnet run --project src/NotchyReimagined.App/NotchyReimagined.App.csproj
+    & dotnet run --project src/PiPPy.App/PiPPy.App.csproj
 }
 
 Write-Host "`nDone." -ForegroundColor Green

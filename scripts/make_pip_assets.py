@@ -11,10 +11,10 @@ OUT = ROOT / "website" / "assets"
 OUT.mkdir(parents=True, exist_ok=True)
 
 SVG = """<?xml version="1.0" encoding="UTF-8"?>
-<!-- Pip — Notchy Reimagined mascot. Face artwork = app icon (black pill, white capsule, blue bar).
+<!-- Pip — PiPPy mascot. Face artwork = app icon (black pill, white capsule, blue bar).
      Brand: accent #0A84FF, surface #121214, text #F5F5F7. Transparent background. -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" width="640" height="560" role="img" aria-label="Pip, the Notchy mascot">
-  <title>Pip — Notchy Reimagined mascot</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" width="640" height="560" role="img" aria-label="Pip, the PiPPy mascot">
+  <title>Pip — PiPPy mascot</title>
   <defs>
     <linearGradient id="bodyG" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#2B2B33"/><stop offset="1" stop-color="#141419"/>
